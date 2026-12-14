@@ -1,0 +1,766 @@
+/* Experiment 6A Main Controller (jsPsych 8 · Release v2)
+ * - 2 (Clarity: Unambiguous Non-Default vs Deliberately Ambiguous) x 2 (Spatial Load: Low 1-dot vs High 4-dot)
+ * - 4-List Latin-square counterbalancing in ABBA / BAAB block order (4 blocks x 12 trials = 48 items)
+ * - 4 Anti-artifact safeguards: 12-chip equal-action allocator, neutral 4th excluded option,
+ *   purely visuospatial 4x4 dot matrix load, strictly proper Brier score bonus
+ * - Continuous moderators: Mini Symmetry Span (WM), 9-item SVG Progressive Matrices (Gf), Bilingual LEXTALE (Gc)
+ * - v2 Production hardening: OSF DataPipe exact JSON payload + 3x backoff retry + condition API,
+ *   clean participant vs ?mode=researcher/demo isolation, blur/viewport QC telemetry, zero silent data loss.
+ */
+(function () {
+  "use strict";
+
+  const CFG = Object.assign(
+    {
+      DATAPIPE_EXPERIMENT_ID: "",
+      DATAPIPE_DATA_URL: "https://pipe.jspsych.org/api/data/",
+      DATAPIPE_COND_URL: "https://pipe.jspsych.org/api/condition/",
+      DEFAULT_LANG: "zh",
+      COMPLETION_CODE: "EXP6A-2026-DONE",
+      REDIRECT_URL: "",
+      MIN_VIEWPORT_WIDTH: 760,
+    },
+    window.EXP6A_CONFIG || {}
+  );
+  const DATA = window.EXP6A_DATA;
+
+  function getUrlParams() {
+    const p = new URLSearchParams(window.location.search);
+    const mode = (p.get("mode") || "").toLowerCase();
+    const langParam = (p.get("lang") || "").toLowerCase();
+    const pidParam =
+      p.get("PROLIFIC_PID") ||
+      p.get("CREDAMO_ID") ||
+      p.get("pid") ||
+      p.get("participant_id") ||
+      "";
+    const listRaw = p.get("list");
+    const listParam =
+      listRaw !== null && ["0", "1", "2", "3"].includes(listRaw)
+        ? parseInt(listRaw, 10)
+        : null;
+    return {
+      mode: mode,
+      isResearcher: mode === "researcher" || mode === "demo",
+      isDemoDefault: mode === "demo",
+      langParam: langParam === "en" || langParam === "zh" ? langParam : null,
+      pidParam: pidParam.trim(),
+      listParam: listParam,
+    };
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function sampleDots(k) {
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const pool = shuffle([...Array(16).keys()]).slice(0, k).sort((a, b) => a - b);
+      if (k <= 1) return pool;
+      const rows = new Set(pool.map((x) => Math.floor(x / 4)));
+      const cols = new Set(pool.map((x) => x % 4));
+      if (rows.size >= 3 && cols.size >= 3) return pool;
+    }
+    return shuffle([...Array(16).keys()]).slice(0, k).sort((a, b) => a - b);
+  }
+
+  function build4Blocks(listId, demoMode) {
+    const halfA = shuffle(DATA.formal_48.filter((x) => x.half_set === "A"));
+    const halfB = shuffle(DATA.formal_48.filter((x) => x.half_set === "B"));
+    const A1 = halfA.slice(0, 12), A2 = halfA.slice(12, 24);
+    const B1 = halfB.slice(0, 12), B2 = halfB.slice(12, 24);
+
+    let blocks;
+    if (listId === 0) blocks = [{ load: "low", items: A1 }, { load: "high", items: B1 }, { load: "high", items: B2 }, { load: "low", items: A2 }];
+    else if (listId === 1) blocks = [{ load: "low", items: B1 }, { load: "high", items: A1 }, { load: "high", items: A2 }, { load: "low", items: B2 }];
+    else if (listId === 2) blocks = [{ load: "high", items: A1 }, { load: "low", items: B1 }, { load: "low", items: B2 }, { load: "high", items: A2 }];
+    else blocks = [{ load: "high", items: B1 }, { load: "low", items: A1 }, { load: "low", items: A2 }, { load: "high", items: B2 }];
+
+    if (demoMode) {
+      return [
+        { load: "low", items: [A1.find((x) => x.condition === "unambig_nondefault"), A1.find((x) => x.condition === "delib_ambig")] },
+        { load: "high", items: [B1.find((x) => x.condition === "unambig_nondefault"), B1.find((x) => x.condition === "delib_ambig")] },
+      ];
+    }
+    return blocks;
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  async function resolveLatinList(urlList, researcherOverride) {
+    if (researcherOverride !== null) {
+      return { listId: researcherOverride, listSource: "researcher_ui" };
+    }
+    if (urlList !== null) {
+      return { listId: urlList, listSource: "url" };
+    }
+    const expId = (CFG.DATAPIPE_EXPERIMENT_ID || "").trim();
+    if (expId) {
+      try {
+        const resp = await fetch(CFG.DATAPIPE_COND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "*/*" },
+          body: JSON.stringify({ experimentID: expId }),
+        });
+        if (resp.ok) {
+          const body = await resp.json();
+          const rawCond =
+            body.message !== undefined
+              ? body.message
+              : body.condition !== undefined
+              ? body.condition
+              : null;
+          const parsed = parseInt(String(rawCond), 10);
+          if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 3) {
+            return { listId: parsed, listSource: "datapipe" };
+          }
+        }
+      } catch (err) {
+        console.warn("DataPipe condition request failed; falling back to random list:", err);
+      }
+    }
+    return { listId: Math.floor(Math.random() * 4), listSource: "random" };
+  }
+
+  async function uploadToDataPipe(filename, csvString) {
+    const expId = (CFG.DATAPIPE_EXPERIMENT_ID || "").trim();
+    if (!expId) {
+      return { ok: false, mode: "offline_unconfigured", status: 0, error: "DATAPIPE_EXPERIMENT_ID not configured" };
+    }
+    const payload = JSON.stringify({
+      experimentID: expId,
+      filename: filename,
+      data: csvString,
+    });
+    const delays = [1000, 2000, 4000];
+    let lastError = "unknown error";
+    let lastStatus = 0;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const resp = await fetch(CFG.DATAPIPE_DATA_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "*/*",
+          },
+          body: payload,
+        });
+        lastStatus = resp.status;
+        if (resp.ok) {
+          const respText = await resp.text().catch(() => "");
+          let errField = null;
+          try {
+            const parsed = JSON.parse(respText);
+            if (parsed && parsed.error) errField = String(parsed.error);
+          } catch (_) {}
+          if (!errField) {
+            return { ok: true, mode: "datapipe", status: resp.status, attempts: attempt + 1 };
+          }
+          lastError = `API error: ${errField}`;
+        }
+        const txt = await resp.text().catch(() => "");
+        lastError = `HTTP ${resp.status} ${txt.slice(0, 140)}`;
+      } catch (err) {
+        lastError = String(err && err.message ? err.message : err);
+      }
+      if (attempt < 2) {
+        await sleep(delays[attempt]);
+      }
+    }
+    return { ok: false, mode: "datapipe_failed", status: lastStatus, error: lastError, attempts: 3 };
+  }
+
+  function launchExperiment(runCfg) {
+    const isZh = runCfg.lang === "zh";
+    const blocks = build4Blocks(runCfg.listId, runCfg.demoMode);
+    const totalTrials = blocks.reduce((acc, b) => acc + b.items.length, 0);
+
+    // Online QC telemetry: track tab switches / window blurs during active experiment
+    let windowBlurCount = 0;
+    let experimentActive = true;
+    const onBlur = () => {
+      if (experimentActive) windowBlurCount += 1;
+    };
+    const onVisChange = () => {
+      if (experimentActive && document.visibilityState === "hidden") {
+        windowBlurCount += 1;
+      }
+    };
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("visibilitychange", onVisChange);
+
+    const jsPsych = initJsPsych({
+      show_progress_bar: true,
+      message_progress_bar: isZh ? "实验进度" : "Experiment Progress",
+    });
+
+    jsPsych.data.addProperties({
+      participant_id: runCfg.pid,
+      language: runCfg.lang,
+      latin_list: runCfg.listId,
+      list_source: runCfg.listSource,
+      demo_mode: runCfg.demoMode,
+      viewport_width: window.innerWidth,
+      viewport_height: window.innerHeight,
+      user_agent: navigator.userAgent,
+      started_at_iso: new Date().toISOString(),
+    });
+
+    const timeline = [];
+
+    // 1. Consent & Brier Score Rules
+    timeline.push({
+      type: jsPsychHtmlButtonResponse,
+      stimulus: isZh
+        ? `<div class="exp-card">
+            <h2 style="margin-top:0;">实验 6A：语言理解中的不确定性分配研究</h2>
+            <p>感谢您参与本项语言认知行为研究。本实验全长约 <strong>25 分钟</strong>，包含两部分：
+            (1) 48 道日常情境判断与空间点阵记忆双任务；(2) 三项简短的基础认知小测验。</p>
+            <h3>筹码分配与计分规则（重要）</h3>
+            <p>每道题您将阅读一段短文，并将 <strong>12 枚筹码</strong>全部分配给 4 个候选解释。筹码代表您认为每个解释成立的可能性：</p>
+            <ul>
+              <li>若您<strong>非常确定</strong>唯一答案，可把全部 12 枚筹码压在该项（最高得 <strong>100 分</strong>）；</li>
+              <li>若短文本身存在<strong>多种同等合理的解释</strong>，请按比例平分筹码（例如 2 种等可能时分 <code>6 / 6</code>，3 种等可能时分 <code>4 / 4 / 4</code>），并给文意排除的选项放 <strong>0 枚</strong>。</li>
+            </ul>
+            <table class="brier-table">
+              <tr><th>情境真实状态</th><th>全压一项 (12/0)</th><th>如实平分 (6/6 或 4/4/4)</th><th>胡乱均分 (3/3/3/3)</th></tr>
+              <tr><td>唯一确定答案</td><td><strong>100.0 分（最优）</strong></td><td>75.0 分</td><td>62.5 分</td></tr>
+              <tr><td>两种同等可能</td><td>50.0 分（过度自信扣分）</td><td><strong>75.0 分（最优）</strong></td><td>62.5 分</td></tr>
+              <tr><td>三种同等可能</td><td>33.3 分（严重扣分）</td><td><strong>66.7 分（最优）</strong></td><td>62.5 分</td></tr>
+            </table>
+            <p style="font-size:13px;color:#475569;">请保持专注、尽量不要切换浏览器标签页。您的匿名数据仅用于学术研究，随时可退出。点击下方按钮即表示知情同意并进入 2 道练习题。</p>
+          </div>`
+        : `<div class="exp-card">
+            <h2 style="margin-top:0;">Experiment 6A: Uncertainty Allocation in Language Comprehension</h2>
+            <p>Thank you for participating. This study takes about <strong>25 minutes</strong> and has two parts:
+            (1) 48 short everyday scenarios paired with a visuospatial dot-matrix memory task; (2) three brief cognitive mini-tasks.</p>
+            <h3>12-Chip Allocation &amp; Strictly Proper Scoring Rule (Important)</h3>
+            <p>On each trial, read the scenario and allocate all <strong>12 chips</strong> across 4 options to reflect your true probability belief:</p>
+            <ul>
+              <li>When one answer is <strong>clearly certain</strong>, placing all 12 chips on it earns the maximum <strong>100 pts</strong>.</li>
+              <li>When the text leaves <strong>2 or 3 options genuinely open</strong>, splitting chips proportionally (e.g., <code>6 / 6</code> or <code>4 / 4 / 4</code>) strictly maximizes your expected score, while placing <strong>0 chips</strong> on options ruled out by the text.</li>
+            </ul>
+            <table class="brier-table">
+              <tr><th>True Scenario State</th><th>All-in (12/0)</th><th>Honest Split (6/6 or 4/4/4)</th><th>Flat Guess (3/3/3/3)</th></tr>
+              <tr><td>Unique Certain Answer</td><td><strong>100.0 pts (Best)</strong></td><td>75.0 pts</td><td>62.5 pts</td></tr>
+              <tr><td>2 Equally Open Options</td><td>50.0 pts (Overconfident)</td><td><strong>75.0 pts (Best)</strong></td><td>62.5 pts</td></tr>
+              <tr><td>3 Equally Open Options</td><td>33.3 pts (Heavy Penalty)</td><td><strong>66.7 pts (Best)</strong></td><td>62.5 pts</td></tr>
+            </table>
+            <p style="font-size:13px;color:#475569;">Please stay focused and avoid switching browser tabs during the study. Participation is voluntary and anonymous. Click below to consent and begin 2 practice trials.</p>
+          </div>`,
+      choices: [isZh ? "我已阅读并同意，开始练习" : "I Consent — Start Practice"],
+      button_html: () => `<button class="btn-primary">%choice%</button>`,
+    });
+
+    // 2. Practice Trials (2 items)
+    DATA.practice_2.forEach((pItem, pIdx) => {
+      const pLoad = pIdx === 0 ? "low" : "high";
+      const pDots = sampleDots(pLoad === "high" ? 4 : 1);
+
+      timeline.push({
+        type: jsPsychDotMatrixPlugin,
+        mode: "encode",
+        dots: pDots,
+        duration_ms: 1500,
+        load_level: pLoad,
+        block_label: isZh ? `练习 ${pIdx + 1}/2` : `Practice ${pIdx + 1}/2`,
+        title: pLoad === "high" ? (isZh ? "高负荷：记住 4 个蓝点" : "High Load: Memorize 4 dots") : (isZh ? "低负荷：记住 1 个蓝点" : "Low Load: Memorize 1 dot"),
+        prompt: isZh ? "请记住蓝点在 4×4 方格中的位置（1.5 秒后自动消失）" : "Memorize the blue dot position(s) (1.5 seconds)",
+      });
+
+      timeline.push({
+        type: jsPsychChipAllocatorPlugin,
+        item: pItem,
+        lang: runCfg.lang,
+        load_level: pLoad,
+        block_idx: -1,
+        trial_num: pIdx + 1,
+        total_trials: 2,
+        is_practice: true,
+      });
+
+      timeline.push({
+        type: jsPsychDotMatrixPlugin,
+        mode: "recall",
+        dots: pDots,
+        load_level: pLoad,
+        block_label: isZh ? `练习 ${pIdx + 1}/2` : `Practice ${pIdx + 1}/2`,
+        title: isZh ? "还原刚刚的蓝点位置" : "Recall the Blue Dot(s)",
+        prompt: isZh ? `请点出刚刚看到的 ${pDots.length} 个蓝点位置：` : `Click the ${pDots.length} blue dot position(s) you memorized:`,
+        submit_label: isZh ? "提交位置" : "Submit Grid",
+        clear_label: isZh ? "重选" : "Clear",
+      });
+
+      timeline.push({
+        type: jsPsychHtmlButtonResponse,
+        stimulus: () => {
+          const alloc = jsPsych.data.get().filter({ task_part: "practice_allocator" }).last(1).values()[0];
+          const dotRec = jsPsych.data.get().filter({ task_part: "dot_matrix_recall" }).last(1).values()[0];
+          const expNote = pIdx === 0
+            ? (isZh ? "本题存在明确的非默认事实（6点闭馆），将 12 枚全压正确项可拿满分 100 分。" : "This scenario had one unambiguous answer (6 PM), where 12/0 earns 100 pts.")
+            : (isZh ? "本题 201 室与 202 室同等可能且 205 室已被排除；平分 6/6 可拿最高期望分 75 分，盲目全压会降到 50 分。" : "Both Room 201 and 202 were equally open while Room 205 was ruled out; splitting 6/6 maximizes expected score (75 pts vs 50 pts for 12/0).");
+          return `<div class="exp-card">
+            <h3 style="margin-top:0;">${isZh ? `练习 ${pIdx + 1} 反馈` : `Practice ${pIdx + 1} Feedback`}</h3>
+            <p>${isZh ? "您的筹码 Brier 得分" : "Your Brier Score"}: <strong>${alloc.brier_score} / 100</strong> &nbsp;|&nbsp;
+               ${isZh ? "点阵记忆正确率" : "Dot Matrix Recall"}: <strong>${dotRec.dot_hits}/${dotRec.dot_n_target}</strong></p>
+            <p style="color:#334155;">${expNote}</p>
+          </div>`;
+        },
+        choices: [isZh ? "继续" : "Continue"],
+        button_html: () => `<button class="btn-primary">%choice%</button>`,
+      });
+    });
+
+    // 3. Main Experiment (4 blocks x 12 trials = 48 unique items)
+    let trialCounter = 0;
+    blocks.forEach((blk, bIdx) => {
+      const isHigh = blk.load === "high";
+      timeline.push({
+        type: jsPsychHtmlButtonResponse,
+        stimulus: () => {
+          const prevMain = jsPsych.data.get().filter({ task_part: "main_allocator" }).values();
+          const avgBrier = prevMain.length > 0
+            ? (prevMain.reduce((a, r) => a + r.brier_score, 0) / prevMain.length).toFixed(1)
+            : null;
+          return `<div class="exp-card">
+            <h2 style="margin-top:0;">${isZh ? `正式实验 · 第 ${bIdx + 1} / ${blocks.length} 区块` : `Main Experiment · Block ${bIdx + 1} / ${blocks.length}`}</h2>
+            <p>${isHigh
+              ? (isZh ? "本区块为 <span class='badge badge-high'>高空间负荷</span>：每题前需记住 <strong>4 个蓝点</strong>位置，答完筹码题后立即还原。"
+                      : "This block is <span class='badge badge-high'>High Spatial Load</span>: memorize <strong>4 blue dots</strong> before each item and recall them right after.")
+              : (isZh ? "本区块为 <span class='badge badge-low'>低空间负荷</span>：每题前仅需记住 <strong>1 个蓝点</strong>位置，答完筹码题后立即还原。"
+                      : "This block is <span class='badge badge-low'>Low Spatial Load</span>: memorize <strong>1 blue dot</strong> before each item and recall it right after.")}</p>
+            ${avgBrier !== null ? `<p>${isZh ? "截至目前您的平均 Brier 得分" : "Your cumulative mean Brier score so far"}: <strong>${avgBrier}</strong></p>` : ""}
+            <p style="font-size:13px;color:#475569;">${isZh ? "请同时认真完成空间点阵记忆与筹码分配（点阵正确率将计入数据质检）。" : "Please perform both the dot-matrix memory task and the chip allocation carefully."}</p>
+          </div>`;
+        },
+        choices: [isZh ? `开始第 ${bIdx + 1} 区块` : `Start Block ${bIdx + 1}`],
+        button_html: () => `<button class="btn-primary">%choice%</button>`,
+      });
+
+      blk.items.forEach((item) => {
+        trialCounter += 1;
+        const tNum = trialCounter;
+        const dots = sampleDots(isHigh ? 4 : 1);
+
+        timeline.push({
+          type: jsPsychDotMatrixPlugin,
+          mode: "encode",
+          dots: dots,
+          duration_ms: 1500,
+          load_level: blk.load,
+          block_label: isZh ? `区块 ${bIdx + 1}/${blocks.length} · 第 ${tNum}/${totalTrials} 题` : `Block ${bIdx + 1}/${blocks.length} · Trial ${tNum}/${totalTrials}`,
+          title: isHigh ? (isZh ? "高负荷（记住 4 点）" : "High Load (4 dots)") : (isZh ? "低负荷（记住 1 点）" : "Low Load (1 dot)"),
+          prompt: isZh ? "请记住蓝点位置（1.5 秒）" : "Memorize the blue dot position(s) (1.5 s)",
+        });
+
+        timeline.push({
+          type: jsPsychChipAllocatorPlugin,
+          item: item,
+          lang: runCfg.lang,
+          load_level: blk.load,
+          block_idx: bIdx,
+          trial_num: tNum,
+          total_trials: totalTrials,
+          is_practice: false,
+        });
+
+        timeline.push({
+          type: jsPsychDotMatrixPlugin,
+          mode: "recall",
+          dots: dots,
+          load_level: blk.load,
+          block_label: isZh ? `区块 ${bIdx + 1}/${blocks.length} · 第 ${tNum}/${totalTrials} 题` : `Block ${bIdx + 1}/${blocks.length} · Trial ${tNum}/${totalTrials}`,
+          title: isZh ? "点阵还原" : "Dot Matrix Recall",
+          prompt: isZh ? `请点击还原刚刚的 ${dots.length} 个蓝点位置：` : `Recall the ${dots.length} blue dot position(s):`,
+          submit_label: isZh ? "确认" : "Submit",
+          clear_label: isZh ? "重选" : "Clear",
+        });
+      });
+    });
+
+    // 4. Individual-Difference Moderators (Part 2)
+    // 4a. Mini Symmetry Span (WM)
+    const symSets = runCfg.demoMode ? DATA.symspan_trials.slice(0, 2) : DATA.symspan_trials;
+    timeline.push({
+      type: jsPsychHtmlButtonResponse,
+      stimulus: `<div class="exp-card">
+        <h2 style="margin-top:0;">${isZh ? "第二部分（1/3）：非言语空间工作记忆测验" : "Part 2 (1/3): Non-Verbal Symmetry Span"}</h2>
+        <p>${isZh ? "每组将交替出现“判断黑白图形是否左右对称”和“记住红格位置”。每组结束时请按<strong>先后顺序</strong>点出红格位置。"
+                  : "You will alternate between judging vertical symmetry of black/white grids and remembering red square positions. At the end of each set, recall the red squares in exact order."}</p>
+      </div>`,
+      choices: [isZh ? "开始空间工作记忆测验" : "Start Symmetry Span"],
+      button_html: () => `<button class="btn-primary">%choice%</button>`,
+    });
+    symSets.forEach((s, idx) => {
+      timeline.push({
+        type: jsPsychSymmetrySpanPlugin,
+        targets: s.targets,
+        lang: runCfg.lang,
+        set_idx: idx + 1,
+        total_sets: symSets.length,
+      });
+    });
+
+    // 4b. 9-Item SVG Matrix Reasoning (Gf)
+    const gfItems = runCfg.demoMode ? DATA.gf_9.slice(0, 3) : DATA.gf_9;
+    timeline.push({
+      type: jsPsychHtmlButtonResponse,
+      stimulus: `<div class="exp-card">
+        <h2 style="margin-top:0;">${isZh ? "第二部分（2/3）：图形矩阵推理测验（Gf）" : "Part 2 (2/3): Matrix Reasoning (Gf)"}</h2>
+        <p>${isZh ? `共 ${gfItems.length} 题。每题请观察 3×3 图形矩阵的行列变化规律，从下方 6 个选项中点击最符合问号处的一项。`
+                  : `${gfItems.length} items. Inspect the 3×3 pattern rules and click the best-fitting option for the missing '?' cell.`}</p>
+      </div>`,
+      choices: [isZh ? "开始图形推理测验" : "Start Matrix Reasoning"],
+      button_html: () => `<button class="btn-primary">%choice%</button>`,
+    });
+    gfItems.forEach((gf, idx) => {
+      timeline.push({
+        type: jsPsychHtmlButtonResponse,
+        stimulus: `<div class="exp-card">
+          <div class="exp-header">
+            <span>${isZh ? `图形推理（${idx + 1}/${gfItems.length}）` : `Matrix Reasoning (${idx + 1}/${gfItems.length})`}</span>
+            <span class="badge">${gf.id}</span>
+          </div>
+          <div class="gf-grid">
+            ${gf.grid.join("")}
+            <div class="gf-missing">?</div>
+          </div>
+          <div style="text-align:center;font-size:14px;color:#475569;margin-bottom:6px;">${isZh ? "请选择最符合规律的图形：" : "Select the option that completes the pattern:"}</div>
+        </div>`,
+        choices: gf.options,
+        button_html: (choice) => `<button type="button" class="gf-opt-btn">${choice}</button>`,
+        data: { task_part: "gf_matrix", gf_id: gf.id, gf_rule: gf.rule, gf_answer: gf.answer },
+        on_finish: (d) => { d.gf_correct = d.response === d.gf_answer ? 1 : 0; },
+      });
+    });
+
+    // 4c. Bilingual LEXTALE (Gc)
+    const lexPool = shuffle(isZh ? DATA.lextale_zh : DATA.lextale_en);
+    const lexItems = runCfg.demoMode ? lexPool.slice(0, 6) : lexPool;
+    timeline.push({
+      type: jsPsychHtmlButtonResponse,
+      stimulus: `<div class="exp-card">
+        <h2 style="margin-top:0;">${isZh ? "第二部分（3/3）：词汇判断测验（Gc）" : "Part 2 (3/3): Lexical Decision Task (Gc)"}</h2>
+        <p>${isZh ? `共 ${lexItems.length} 个词条。请快速判断屏幕中央出现的词是否为<strong>真实存在的标准汉语词</strong>（部分词条为生造假词）。`
+                  : `${lexItems.length} items. Decide whether each string is an <strong>existing English word</strong> or a plausible non-word.`}</p>
+      </div>`,
+      choices: [isZh ? "开始词汇测验" : "Start Lexical Decision"],
+      button_html: () => `<button class="btn-primary">%choice%</button>`,
+    });
+    lexItems.forEach((lx, idx) => {
+      timeline.push({
+        type: jsPsychHtmlButtonResponse,
+        stimulus: `<div class="exp-card" style="text-align:center;padding:34px 24px;">
+          <div class="exp-header">
+            <span>${isZh ? `词汇判断（${idx + 1}/${lexItems.length}）` : `Lexical Decision (${idx + 1}/${lexItems.length})`}</span>
+            <span class="badge">LEXTALE-${isZh ? "ZH" : "EN"}</span>
+          </div>
+          <div style="font-size:38px;font-weight:700;letter-spacing:2px;margin:24px 0 18px 0;">${lx.item}</div>
+        </div>`,
+        choices: isZh ? ["是真实词汇", "不是真实词汇（假词）"] : ["Real Word", "Non-Word"],
+        button_html: (choice) => `<button class="btn-primary" style="margin:0 8px;">${choice}</button>`,
+        data: { task_part: "gc_lextale", lex_item: lx.item, is_word: lx.is_word },
+        on_finish: (d) => {
+          const saidWord = d.response === 0;
+          d.lex_correct = saidWord === d.is_word ? 1 : 0;
+        },
+      });
+    });
+
+    // 5. Final Upload, Debrief & Zero-Data-Loss Fallback Screen
+    timeline.push({
+      type: jsPsychHtmlButtonResponse,
+      stimulus: () => {
+        experimentActive = false;
+        window.removeEventListener("blur", onBlur);
+        document.removeEventListener("visibilitychange", onVisChange);
+
+        const mainTrials = jsPsych.data.get().filter({ task_part: "main_allocator" }).values();
+        const dotTrials = jsPsych.data.get().filter({ task_part: "dot_matrix_recall" }).values().slice(2);
+        const ssTrials = jsPsych.data.get().filter({ task_part: "symspan" }).values();
+        const gfTrials = jsPsych.data.get().filter({ task_part: "gf_matrix" }).values();
+        const gcTrials = jsPsych.data.get().filter({ task_part: "gc_lextale" }).values();
+
+        const meanBrier = mainTrials.length ? (mainTrials.reduce((a, r) => a + r.brier_score, 0) / mainTrials.length) : 0;
+        const meanDot = dotTrials.length ? (dotTrials.reduce((a, r) => a + r.dot_prop_correct, 0) / dotTrials.length) : 0;
+        const meanPd = mainTrials.length ? (mainTrials.reduce((a, r) => a + r.p_excluded_d, 0) / mainTrials.length) : 0;
+
+        const ssHits = ssTrials.reduce((a, r) => a + r.serial_hits, 0);
+        const ssTot = ssTrials.reduce((a, r) => a + r.set_size, 0);
+        const gfHits = gfTrials.reduce((a, r) => a + r.gf_correct, 0);
+
+        const words = gcTrials.filter((r) => r.is_word);
+        const nonwords = gcTrials.filter((r) => !r.is_word);
+        const wAcc = words.length ? words.filter((r) => r.lex_correct === 1).length / words.length : 0;
+        const nwAcc = nonwords.length ? nonwords.filter((r) => r.lex_correct === 1).length / nonwords.length : 0;
+        const lextaleScore = 50.0 * (wAcc + nwAcc);
+
+        jsPsych.data.addProperties({
+          symspan_score: ssTot ? Number((ssHits / ssTot).toFixed(4)) : 0,
+          symspan_raw_hits: ssHits,
+          gf_score: gfTrials.length ? Number((gfHits / gfTrials.length).toFixed(4)) : 0,
+          gf_raw_hits: gfHits,
+          gc_lextale_score: Number(lextaleScore.toFixed(2)),
+          mean_brier_score: Number(meanBrier.toFixed(2)),
+          mean_dot_recall: Number(meanDot.toFixed(4)),
+          mean_p_excluded_d: Number(meanPd.toFixed(4)),
+          window_blur_count: windowBlurCount,
+          completion_code: CFG.COMPLETION_CODE,
+          finished_at_iso: new Date().toISOString(),
+        });
+
+        return `<div class="exp-card">
+          <h2 style="margin-top:0;">${isZh ? "实验全部完成，衷心感谢！" : "Experiment Complete — Thank You!"}</h2>
+          <div id="upload-status-box" class="status-box status-uploading">
+            ${isZh ? "正在保存并上传您的匿名实验数据，请勿关闭页面……" : "Saving and uploading your anonymous data — please do not close this tab..."}
+          </div>
+          <p>${isZh ? "本次表现摘要：" : "Session summary:"}</p>
+          <ul>
+            <li>${isZh ? "平均 Brier 校准得分" : "Mean Brier Score"}: <strong>${meanBrier.toFixed(1)} / 100</strong></li>
+            <li>${isZh ? "空间点阵记忆正确率" : "Visuospatial Dot Recall"}: <strong>${(meanDot * 100).toFixed(1)}%</strong></li>
+            <li>${isZh ? "非言语空间工作记忆（Symmetry Span）" : "Symmetry Span (Non-Verbal WM)"}: <strong>${ssHits} / ${ssTot}</strong></li>
+            <li>${isZh ? "图形矩阵推理（Gf）" : "Matrix Reasoning (Gf)"}: <strong>${gfHits} / ${gfTrials.length}</strong></li>
+            <li>${isZh ? "词汇判断得分（Gc LEXTALE）" : "Lexical Decision (Gc LEXTALE)"}: <strong>${lextaleScore.toFixed(1)} / 100</strong></li>
+          </ul>
+          <div id="debrief-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button type="button" id="btn-dl-csv" class="btn-secondary">${isZh ? "下载 CSV 备份" : "Download CSV Backup"}</button>
+            <button type="button" id="btn-dl-json" class="btn-secondary">${isZh ? "下载 JSON 备份" : "Download JSON Backup"}</button>
+            <span id="redirect-slot"></span>
+          </div>
+        </div>`;
+      },
+      choices: [],
+      on_load: () => {
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+        const safePid = runCfg.pid.replace(/[^a-zA-Z0-9_-]/g, "_");
+        const base = `exp6a_${safePid}_L${runCfg.listId}_${runCfg.lang}_${stamp}`;
+        const csvStr = jsPsych.data.get().csv();
+        const jsonStr = jsPsych.data.get().json(true);
+
+        const statusBox = document.getElementById("upload-status-box");
+        const btnCsv = document.getElementById("btn-dl-csv");
+        const btnJson = document.getElementById("btn-dl-json");
+        const redirSlot = document.getElementById("redirect-slot");
+
+        btnCsv.addEventListener("click", () => downloadFile(`${base}.csv`, csvStr, "text/csv;charset=utf-8;"));
+        btnJson.addEventListener("click", () => downloadFile(`${base}.json`, jsonStr, "application/json;charset=utf-8;"));
+
+        const runUpload = (uploadFilename) => uploadToDataPipe(uploadFilename, csvStr).then((res) => {
+          if (res.ok) {
+            statusBox.className = "status-box status-success";
+            statusBox.innerHTML = isZh
+              ? `<strong>✓ 数据已安全上传至研究服务器</strong>（第 ${res.attempts} 次尝试成功）。<br/>
+                 您的实验完成码为：<div class="code-pill">${CFG.COMPLETION_CODE}</div>
+                 <div style="font-size:13px;">请复制上述完成码返回招募平台核销，或保留页面并关闭。</div>`
+              : `<strong>✓ Data successfully uploaded to the research server</strong> (attempt ${res.attempts}).<br/>
+                 Your completion code is:<div class="code-pill">${CFG.COMPLETION_CODE}</div>
+                 <div style="font-size:13px;">Copy the code above to verify your participation.</div>`;
+            if (CFG.REDIRECT_URL) {
+              redirSlot.innerHTML = `<a href="${CFG.REDIRECT_URL}" class="btn-highlight" style="text-decoration:none;display:inline-block;">${isZh ? "返回招募平台" : "Return to Platform"}</a>`;
+            }
+          } else if (res.mode === "offline_unconfigured") {
+            statusBox.className = "status-box status-warn";
+            statusBox.innerHTML = isZh
+              ? `<strong>本地/离线采集模式</strong>（尚未配置 OSF DataPipe Experiment ID）。<br/>
+                 请务必点击下方高亮按钮下载您的 CSV 数据文件并交给主试！`
+              : `<strong>Local / Offline Mode</strong> (OSF DataPipe Experiment ID is not configured).<br/>
+                 Please click the highlighted button below to save your CSV data file!`;
+            btnCsv.className = "btn-highlight";
+          } else {
+            statusBox.className = "status-box status-error";
+            statusBox.innerHTML = isZh
+              ? `<strong>⚠ 云端上传失败（已自动重试 3 次）</strong>：<code>${res.error}</code><br/>
+                 <strong>请勿关闭页面！</strong>请立即点击下方绿色高亮按钮下载 CSV 数据备份并发送给主试，同时记下完成码 <strong>${CFG.COMPLETION_CODE}</strong>。`
+              : `<strong>⚠ Cloud upload failed after 3 retries</strong>: <code>${res.error}</code><br/>
+                 <strong>Do not close this tab!</strong> Click the highlighted button below to download your CSV backup and send it to the researcher (completion code: <strong>${CFG.COMPLETION_CODE}</strong>).`;
+            btnCsv.className = "btn-highlight";
+          }
+        });
+
+        if (runCfg.demoMode) {
+          statusBox.className = "status-box status-warn";
+          statusBox.innerHTML = isZh
+            ? `<strong>调试预览模式（Demo）</strong>：默认未自动上传，以免污染正式 Google Drive 数据目录。<br/>
+               如需端到端验证 DataPipe → Google Drive 链路，请点击下方按钮发送 1 份带 <code>TEST_DEMO_</code> 前缀的测试文件。`
+            : `<strong>Demo Preview Mode</strong>: Auto-upload skipped to keep your production Google Drive folder clean.<br/>
+               Click the button below to send one <code>TEST_DEMO_</code> test file to verify the live DataPipe → Google Drive pipeline.`;
+          const testBtn = document.createElement("button");
+          testBtn.type = "button";
+          testBtn.className = "btn-highlight";
+          testBtn.textContent = isZh ? "发送测试文件到 DataPipe" : "Send TEST_DEMO to DataPipe";
+          testBtn.addEventListener("click", () => {
+            testBtn.disabled = true;
+            statusBox.className = "status-box status-uploading";
+            statusBox.textContent = isZh ? "正在向 DataPipe 发送 TEST_DEMO 测试文件……" : "Uploading TEST_DEMO file to DataPipe...";
+            runUpload(`TEST_DEMO_${base}.csv`);
+          });
+          redirSlot.appendChild(testBtn);
+        } else {
+          runUpload(`${base}.csv`);
+        }
+      },
+    });
+
+    jsPsych.run(timeline);
+  }
+
+  // Initial Setup Screen (Clean Participant View by default; Researcher Controls ONLY via ?mode=researcher|demo)
+  document.addEventListener("DOMContentLoaded", () => {
+    const appEl = document.getElementById("launcher-root");
+
+    // Guard if vendor scripts were not fetched yet
+    if (typeof window.initJsPsych !== "function" || typeof window.jsPsychHtmlButtonResponse === "undefined") {
+      appEl.innerHTML = `<div class="jspsych-content"><div class="exp-card">
+        <h2 style="margin-top:0;color:#b91c1c;">Missing Self-Hosted jsPsych 8 Vendor Files</h2>
+        <p>Please run <code>python fetch_vendor.py</code> once in the project root to download the self-hosted jsPsych 8 assets into <code>web/vendor/</code> and sync <code>docs/</code>.</p>
+      </div></div>`;
+      return;
+    }
+
+    const url = getUrlParams();
+    const initLang = url.langParam || CFG.DEFAULT_LANG || "zh";
+    const isZhInit = initLang === "zh";
+    const autoPid = url.pidParam || ("P" + Math.floor(100000 + Math.random() * 900000));
+    const narrowScreen = window.innerWidth < (CFG.MIN_VIEWPORT_WIDTH || 760);
+
+    const narrowBanner = narrowScreen
+      ? `<div class="status-box status-warn">
+          ${isZhInit
+            ? `⚠ 检测到当前屏幕宽度较窄（${window.innerWidth}px < ${CFG.MIN_VIEWPORT_WIDTH}px）。本实验含 4×4 点阵与 12 枚筹码交互，强烈建议使用电脑或横屏平板访问。`
+            : `⚠ Narrow viewport detected (${window.innerWidth}px < ${CFG.MIN_VIEWPORT_WIDTH}px). Please use a desktop/laptop or landscape tablet for the 4×4 dot matrix and 12-chip allocator.`}
+         </div>`
+      : "";
+
+    if (url.isResearcher) {
+      const randList = url.listParam !== null ? url.listParam : Math.floor(Math.random() * 4);
+      appEl.innerHTML = `<div class="jspsych-content"><div class="exp-card">
+        <div class="exp-header">
+          <span><strong>Experiment 6A</strong> · Release v2 (Researcher / Debug Mode)</span>
+          <span class="badge">${CFG.DATAPIPE_EXPERIMENT_ID ? "DataPipe Active" : "Offline / Local Mode"}</span>
+        </div>
+        <h2 style="margin-top:0;">实验 6A 调试控制台 / Researcher Launcher</h2>
+        ${narrowBanner}
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="cfg-lang">实验语言 / Language</label>
+            <select id="cfg-lang">
+              <option value="zh" ${initLang === "zh" ? "selected" : ""}>中文（48 题 + LEXTALE-ZH）</option>
+              <option value="en" ${initLang === "en" ? "selected" : ""}>English (48 EN Items + LEXTALE-EN)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cfg-pid">被试编号 / Participant ID</label>
+            <input id="cfg-pid" type="text" value="${autoPid}" />
+          </div>
+          <div class="form-field">
+            <label for="cfg-list">拉丁方列表 / Latin-Square List (0–3)</label>
+            <select id="cfg-list">
+              <option value="0" ${randList === 0 ? "selected" : ""}>List 0: A-Low / B-High (L-H-H-L)</option>
+              <option value="1" ${randList === 1 ? "selected" : ""}>List 1: B-Low / A-High (L-H-H-L)</option>
+              <option value="2" ${randList === 2 ? "selected" : ""}>List 2: A-High / B-Low (H-L-L-H)</option>
+              <option value="3" ${randList === 3 ? "selected" : ""}>List 3: B-High / A-Low (H-L-L-H)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cfg-mode">运行模式 / Run Mode</label>
+            <select id="cfg-mode">
+              <option value="full" ${!url.isDemoDefault ? "selected" : ""}>正式完整版（48 主试次 + 全套调节测验）</option>
+              <option value="demo" ${url.isDemoDefault ? "selected" : ""}>快速预览版（4 主试次 + 精简测验）</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-launch">启动实验 / Launch jsPsych 8</button>
+        </div>
+      </div></div>`;
+
+      document.getElementById("btn-launch").addEventListener("click", () => {
+        const runCfg = {
+          lang: document.getElementById("cfg-lang").value,
+          pid: (document.getElementById("cfg-pid").value || autoPid).trim(),
+          listId: parseInt(document.getElementById("cfg-list").value, 10),
+          listSource: "researcher_ui",
+          demoMode: document.getElementById("cfg-mode").value === "demo",
+        };
+        appEl.innerHTML = "";
+        launchExperiment(runCfg);
+      });
+      return;
+    }
+
+    // Clean Participant Welcome Screen (NO List or Demo controls exposed!)
+    const langSelectorHtml = url.langParam
+      ? `<input type="hidden" id="cfg-lang" value="${url.langParam}" />`
+      : `<div class="form-field">
+           <label for="cfg-lang">请选择实验语言 / Select Language</label>
+           <select id="cfg-lang">
+             <option value="zh" ${initLang === "zh" ? "selected" : ""}>简体中文</option>
+             <option value="en" ${initLang === "en" ? "selected" : ""}>English</option>
+           </select>
+         </div>`;
+
+    const pidFieldHtml = url.pidParam
+      ? `<input type="hidden" id="cfg-pid" value="${autoPid}" />`
+      : `<div class="form-field">
+           <label for="cfg-pid">${isZhInit ? "匿名编号（已自动生成，可直接保留）" : "Anonymous Participant ID (auto-assigned)"}</label>
+           <input id="cfg-pid" type="text" value="${autoPid}" />
+         </div>`;
+
+    appEl.innerHTML = `<div class="jspsych-content"><div class="exp-card">
+      <div class="exp-header">
+        <span>${isZhInit ? "语言认知行为研究" : "Language &amp; Cognition Study"}</span>
+        <span class="badge">~25 min</span>
+      </div>
+      <h2 style="margin-top:0;">${isZhInit ? "欢迎参加语言理解与工作记忆线上实验" : "Welcome to the Online Language Comprehension Study"}</h2>
+      <p style="color:#475569;font-size:15px;">
+        ${isZhInit
+          ? "本实验需在电脑或横屏平板的浏览器中一次完成（约 25 分钟），请确保处于安静环境并关闭无关弹窗。"
+          : "Please complete this study in a single ~25-minute session on a desktop/laptop or landscape tablet in a quiet environment."}
+      </p>
+      ${narrowBanner}
+      <div class="form-grid">
+        ${langSelectorHtml}
+        ${pidFieldHtml}
+      </div>
+      <div style="margin-top:16px;">
+        <button type="button" class="btn-primary" id="btn-launch">${isZhInit ? "进入实验说明" : "Continue to Instructions"}</button>
+      </div>
+    </div></div>`;
+
+    document.getElementById("btn-launch").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-launch");
+      btn.disabled = true;
+      const langVal = document.getElementById("cfg-lang").value;
+      const pidVal = (document.getElementById("cfg-pid").value || autoPid).trim();
+      const { listId, listSource } = await resolveLatinList(url.listParam, null);
+      appEl.innerHTML = "";
+      launchExperiment({
+        lang: langVal,
+        pid: pidVal,
+        listId: listId,
+        listSource: listSource,
+        demoMode: false,
+      });
+    });
+  });
+})();
