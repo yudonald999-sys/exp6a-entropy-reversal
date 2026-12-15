@@ -228,47 +228,79 @@
 
     const timeline = [];
 
-    // 1. Consent & Brier Score Rules
+    // 1. Consent & Friendly Plain-Language Scoring Rules (v3)
     timeline.push({
       type: jsPsychHtmlButtonResponse,
       stimulus: isZh
         ? `<div class="exp-card">
-            <h2 style="margin-top:0;">实验 6A：语言理解中的不确定性分配研究</h2>
-            <p>感谢您参与本项语言认知行为研究。本实验全长约 <strong>25 分钟</strong>，包含两部分：
-            (1) 48 道日常情境判断与空间点阵记忆双任务；(2) 三项简短的基础认知小测验。</p>
-            <h3>筹码分配与计分规则（重要）</h3>
-            <p>每道题您将阅读一段短文，并将 <strong>12 枚筹码</strong>全部分配给 4 个候选解释。筹码代表您认为每个解释成立的可能性：</p>
-            <ul>
-              <li>若您<strong>非常确定</strong>唯一答案，可把全部 12 枚筹码压在该项（最高得 <strong>100 分</strong>）；</li>
-              <li>若短文本身存在<strong>多种同等合理的解释</strong>，请按比例平分筹码（例如 2 种等可能时分 <code>6 / 6</code>，3 种等可能时分 <code>4 / 4 / 4</code>），并给文意排除的选项放 <strong>0 枚</strong>。</li>
-            </ul>
+            <div class="exp-header">
+              <span>实验说明与知情同意</span>
+              <span class="badge badge-neutral">约 20–25 分钟 · 匿名研究</span>
+            </div>
+            <h2 class="exp-title">生活情境判断与记忆小任务</h2>
+            <p style="color:#334155;">欢迎参与！整个流程分为两段：<strong>(1) 48 道生活小场景题</strong>（每题前先看一眼蓝点位置，答完题后点出蓝点）；<strong>(2) 三组轻松的图形与词语小测验</strong>。</p>
+            <h3 style="margin:14px 0 8px 0;font-size:16px;">怎么分 12 枚筹码最划算？（精准分配得分规则）</h3>
+            <p style="color:#334155;margin-top:0;">每道题请把 <strong>12 枚筹码</strong>全部分配给 4 个选项——筹码越多，表示您越看好这一项：</p>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <div class="g-tag">情况 1 · 心里非常确定</div>
+                <div class="g-main">全部压 12 枚 → 100 分</div>
+                <div class="g-sub">如果短文已经说死唯一答案，把 12 枚全给它就能拿满分。</div>
+              </div>
+              <div class="guide-item">
+                <div class="g-tag">情况 2 · 真的拿不准</div>
+                <div class="g-main">按比例平分最划算</div>
+                <div class="g-sub">如果有 2 个同等可能就分 <strong>6 / 6</strong>，有 3 个就分 <strong>4 / 4 / 4</strong>，盲目全赌一个猜错会扣很多分！</div>
+              </div>
+              <div class="guide-item">
+                <div class="g-tag">情况 3 · 已被排除</div>
+                <div class="g-main">明确排除的放 0 枚</div>
+                <div class="g-sub">短文里已经否定掉的选项不要放筹码，留给真正可能的选项。</div>
+              </div>
+            </div>
             <table class="brier-table">
-              <tr><th>情境真实状态</th><th>全压一项 (12/0)</th><th>如实平分 (6/6 或 4/4/4)</th><th>胡乱均分 (3/3/3/3)</th></tr>
-              <tr><td>唯一确定答案</td><td><strong>100.0 分（最优）</strong></td><td>75.0 分</td><td>62.5 分</td></tr>
-              <tr><td>两种同等可能</td><td>50.0 分（过度自信扣分）</td><td><strong>75.0 分（最优）</strong></td><td>62.5 分</td></tr>
-              <tr><td>三种同等可能</td><td>33.3 分（严重扣分）</td><td><strong>66.7 分（最优）</strong></td><td>62.5 分</td></tr>
+              <tr><th>故事真实情况</th><th>全压 1 项 (12/0)</th><th>如实平分 (6/6 或 4/4/4)</th><th>闭眼均分 (3/3/3/3)</th></tr>
+              <tr><td>唯一确定答案</td><td><strong style="color:#0f766e;">100.0 分（最高）</strong></td><td>75.0 分</td><td>62.5 分</td></tr>
+              <tr><td>2 种同等可能</td><td>50.0 分（盲猜吃亏）</td><td><strong style="color:#0f766e;">75.0 分（最高）</strong></td><td>62.5 分</td></tr>
+              <tr><td>3 种同等可能</td><td>33.3 分（严重吃亏）</td><td><strong style="color:#0f766e;">66.7 分（最高）</strong></td><td>62.5 分</td></tr>
             </table>
-            <p style="font-size:13px;color:#475569;">请保持专注、尽量不要切换浏览器标签页。您的匿名数据仅用于学术研究，随时可退出。点击下方按钮即表示知情同意并进入 2 道练习题。</p>
+            <p style="font-size:13px;color:#64748b;margin-bottom:4px;">请尽量保持专注、不要切换浏览器标签页。您的数据完全匿名，仅用于科研分析。点击下方按钮即表示知情同意，先做 2 道练习题热身。</p>
           </div>`
         : `<div class="exp-card">
-            <h2 style="margin-top:0;">Experiment 6A: Uncertainty Allocation in Language Comprehension</h2>
-            <p>Thank you for participating. This study takes about <strong>25 minutes</strong> and has two parts:
-            (1) 48 short everyday scenarios paired with a visuospatial dot-matrix memory task; (2) three brief cognitive mini-tasks.</p>
-            <h3>12-Chip Allocation &amp; Strictly Proper Scoring Rule (Important)</h3>
-            <p>On each trial, read the scenario and allocate all <strong>12 chips</strong> across 4 options to reflect your true probability belief:</p>
-            <ul>
-              <li>When one answer is <strong>clearly certain</strong>, placing all 12 chips on it earns the maximum <strong>100 pts</strong>.</li>
-              <li>When the text leaves <strong>2 or 3 options genuinely open</strong>, splitting chips proportionally (e.g., <code>6 / 6</code> or <code>4 / 4 / 4</code>) strictly maximizes your expected score, while placing <strong>0 chips</strong> on options ruled out by the text.</li>
-            </ul>
+            <div class="exp-header">
+              <span>Instructions &amp; Consent</span>
+              <span class="badge badge-neutral">~20–25 min · Anonymous</span>
+            </div>
+            <h2 class="exp-title">Everyday Scenarios &amp; Memory Study</h2>
+            <p style="color:#334155;">Welcome! This study has two parts: <strong>(1) 48 short everyday stories</strong> paired with a quick blue-dot memory grid; <strong>(2) three brief visual and word mini-tasks</strong>.</p>
+            <h3 style="margin:14px 0 8px 0;font-size:16px;">How to Score Highest with Your 12 Chips</h3>
+            <p style="color:#334155;margin-top:0;">On each story, place all <strong>12 chips</strong> across the 4 options to match how likely each one feels:</p>
+            <div class="guide-grid">
+              <div class="guide-item">
+                <div class="g-tag">Case 1 · Clearly Certain</div>
+                <div class="g-main">All 12 on one → 100 pts</div>
+                <div class="g-sub">When the story points to one clear answer, putting all 12 chips on it earns the top score.</div>
+              </div>
+              <div class="guide-item">
+                <div class="g-tag">Case 2 · Genuinely Open</div>
+                <div class="g-main">Split evenly to win more</div>
+                <div class="g-sub">When 2 options are equally open, split <strong>6 / 6</strong> (or <strong>4 / 4 / 4</strong> for 3). Guessing all-in loses points!</div>
+              </div>
+              <div class="guide-item">
+                <div class="g-tag">Case 3 · Ruled Out</div>
+                <div class="g-main">Put 0 on ruled-out options</div>
+                <div class="g-sub">Leave 0 chips on any option clearly ruled out by the story.</div>
+              </div>
+            </div>
             <table class="brier-table">
-              <tr><th>True Scenario State</th><th>All-in (12/0)</th><th>Honest Split (6/6 or 4/4/4)</th><th>Flat Guess (3/3/3/3)</th></tr>
-              <tr><td>Unique Certain Answer</td><td><strong>100.0 pts (Best)</strong></td><td>75.0 pts</td><td>62.5 pts</td></tr>
-              <tr><td>2 Equally Open Options</td><td>50.0 pts (Overconfident)</td><td><strong>75.0 pts (Best)</strong></td><td>62.5 pts</td></tr>
-              <tr><td>3 Equally Open Options</td><td>33.3 pts (Heavy Penalty)</td><td><strong>66.7 pts (Best)</strong></td><td>62.5 pts</td></tr>
+              <tr><th>What the Story Actually Allows</th><th>All-in (12/0)</th><th>Honest Split (6/6 or 4/4/4)</th><th>Flat Guess (3/3/3/3)</th></tr>
+              <tr><td>One clear answer</td><td><strong style="color:#0f766e;">100.0 pts (Best)</strong></td><td>75.0 pts</td><td>62.5 pts</td></tr>
+              <tr><td>2 equally open options</td><td>50.0 pts (Penalty)</td><td><strong style="color:#0f766e;">75.0 pts (Best)</strong></td><td>62.5 pts</td></tr>
+              <tr><td>3 equally open options</td><td>33.3 pts (Heavy Penalty)</td><td><strong style="color:#0f766e;">66.7 pts (Best)</strong></td><td>62.5 pts</td></tr>
             </table>
-            <p style="font-size:13px;color:#475569;">Please stay focused and avoid switching browser tabs during the study. Participation is voluntary and anonymous. Click below to consent and begin 2 practice trials.</p>
+            <p style="font-size:13px;color:#64748b;margin-bottom:4px;">Please stay focused and avoid switching tabs. Participation is voluntary and anonymous. Click below to consent and try 2 quick practice items.</p>
           </div>`,
-      choices: [isZh ? "我已阅读并同意，开始练习" : "I Consent — Start Practice"],
+      choices: [isZh ? "我明白了，先做 2 道练习题" : "Got It — Start 2 Practice Items"],
       button_html: () => `<button class="btn-primary">%choice%</button>`,
     });
 
@@ -321,7 +353,7 @@
             : (isZh ? "本题 201 室与 202 室同等可能且 205 室已被排除；平分 6/6 可拿最高期望分 75 分，盲目全压会降到 50 分。" : "Both Room 201 and 202 were equally open while Room 205 was ruled out; splitting 6/6 maximizes expected score (75 pts vs 50 pts for 12/0).");
           return `<div class="exp-card">
             <h3 style="margin-top:0;">${isZh ? `练习 ${pIdx + 1} 反馈` : `Practice ${pIdx + 1} Feedback`}</h3>
-            <p>${isZh ? "您的筹码 Brier 得分" : "Your Brier Score"}: <strong>${alloc.brier_score} / 100</strong> &nbsp;|&nbsp;
+            <p>${isZh ? "本题分配得分" : "Item Allocation Score"}: <strong>${alloc.brier_score} / 100</strong> &nbsp;|&nbsp;
                ${isZh ? "点阵记忆正确率" : "Dot Matrix Recall"}: <strong>${dotRec.dot_hits}/${dotRec.dot_n_target}</strong></p>
             <p style="color:#334155;">${expNote}</p>
           </div>`;
@@ -349,7 +381,7 @@
                       : "This block is <span class='badge badge-high'>High Spatial Load</span>: memorize <strong>4 blue dots</strong> before each item and recall them right after.")
               : (isZh ? "本区块为 <span class='badge badge-low'>低空间负荷</span>：每题前仅需记住 <strong>1 个蓝点</strong>位置，答完筹码题后立即还原。"
                       : "This block is <span class='badge badge-low'>Low Spatial Load</span>: memorize <strong>1 blue dot</strong> before each item and recall it right after.")}</p>
-            ${avgBrier !== null ? `<p>${isZh ? "截至目前您的平均 Brier 得分" : "Your cumulative mean Brier score so far"}: <strong>${avgBrier}</strong></p>` : ""}
+            ${avgBrier !== null ? `<p>${isZh ? "截至目前您的平均分配得分" : "Your average allocation score so far"}: <strong>${avgBrier}</strong></p>` : ""}
             <p style="font-size:13px;color:#475569;">${isZh ? "请同时认真完成空间点阵记忆与筹码分配（点阵正确率将计入数据质检）。" : "Please perform both the dot-matrix memory task and the chip allocation carefully."}</p>
           </div>`;
         },
@@ -475,7 +507,7 @@
             <span>${isZh ? `词汇判断（${idx + 1}/${lexItems.length}）` : `Lexical Decision (${idx + 1}/${lexItems.length})`}</span>
             <span class="badge">LEXTALE-${isZh ? "ZH" : "EN"}</span>
           </div>
-          <div style="font-size:38px;font-weight:700;letter-spacing:2px;margin:24px 0 18px 0;">${lx.item}</div>
+          <div class="lex-word-stage">${lx.item}</div>
         </div>`,
         choices: isZh ? ["是真实词汇", "不是真实词汇（假词）"] : ["Real Word", "Non-Word"],
         button_html: (choice) => `<button class="btn-primary" style="margin:0 8px;">${choice}</button>`,
@@ -534,14 +566,28 @@
           <div id="upload-status-box" class="status-box status-uploading">
             ${isZh ? "正在保存并上传您的匿名实验数据，请勿关闭页面……" : "Saving and uploading your anonymous data — please do not close this tab..."}
           </div>
-          <p>${isZh ? "本次表现摘要：" : "Session summary:"}</p>
-          <ul>
-            <li>${isZh ? "平均 Brier 校准得分" : "Mean Brier Score"}: <strong>${meanBrier.toFixed(1)} / 100</strong></li>
-            <li>${isZh ? "空间点阵记忆正确率" : "Visuospatial Dot Recall"}: <strong>${(meanDot * 100).toFixed(1)}%</strong></li>
-            <li>${isZh ? "非言语空间工作记忆（Symmetry Span）" : "Symmetry Span (Non-Verbal WM)"}: <strong>${ssHits} / ${ssTot}</strong></li>
-            <li>${isZh ? "图形矩阵推理（Gf）" : "Matrix Reasoning (Gf)"}: <strong>${gfHits} / ${gfTrials.length}</strong></li>
-            <li>${isZh ? "词汇判断得分（Gc LEXTALE）" : "Lexical Decision (Gc LEXTALE)"}: <strong>${lextaleScore.toFixed(1)} / 100</strong></li>
-          </ul>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-val">${meanBrier.toFixed(1)} / 100</div>
+              <div class="kpi-lbl">${isZh ? "筹码分配得分" : "Allocation Score"}</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">${(meanDot * 100).toFixed(1)}%</div>
+              <div class="kpi-lbl">${isZh ? "蓝点记忆正确率" : "Dot Memory Accuracy"}</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">${ssHits} / ${ssTot}</div>
+              <div class="kpi-lbl">${isZh ? "空间记忆测验" : "Spatial Span"}</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">${gfHits} / ${gfTrials.length}</div>
+              <div class="kpi-lbl">${isZh ? "图形规律推理" : "Pattern Reasoning"}</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-val">${lextaleScore.toFixed(1)} / 100</div>
+              <div class="kpi-lbl">${isZh ? "词汇判断测验" : "Lexical Decision"}</div>
+            </div>
+          </div>
           <div id="debrief-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
             <button type="button" id="btn-dl-csv" class="btn-secondary">${isZh ? "下载 CSV 备份" : "Download CSV Backup"}</button>
             <button type="button" id="btn-dl-json" class="btn-secondary">${isZh ? "下载 JSON 备份" : "Download JSON Backup"}</button>

@@ -60,13 +60,17 @@
       const nTarget = trial.dots.length;
       const badgeCls = trial.load_level === "high" ? "badge badge-high" : "badge badge-low";
 
+      const timerHtml = trial.mode === "encode"
+        ? `<div class="encode-timer-track"><div class="encode-timer-bar" id="dm-timer-bar"></div></div>`
+        : "";
       let html = `<div class="exp-card">
         <div class="exp-header">
           <span>${trial.block_label}</span>
           <span class="${badgeCls}">${trial.title}</span>
         </div>
         <div class="matrix-wrap">
-          <div style="font-size:15px;font-weight:600;margin-bottom:4px;">${trial.prompt}</div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:4px;color:#1e293b;">${trial.prompt}</div>
+          ${timerHtml}
           <div class="dot-grid" id="dm-grid">`;
 
       for (let i = 0; i < 16; i++) {
@@ -87,6 +91,11 @@
       display_element.innerHTML = html;
 
       if (trial.mode === "encode") {
+        const barEl = display_element.querySelector("#dm-timer-bar");
+        if (barEl) {
+          barEl.style.transition = `width ${trial.duration_ms}ms linear`;
+          requestAnimationFrame(() => { barEl.style.width = "0%"; });
+        }
         this.jsPsych.pluginAPI.setTimeout(() => {
           this.jsPsych.finishTrial({
             task_part: "dot_matrix_encode",
@@ -220,18 +229,22 @@
         const canonIdx = perm[dispIdx];
         html += `<div class="opt-row" id="opt-row-${dispIdx}">
           <div class="opt-top">
-            <div class="opt-label"><strong>${letters[dispIdx]}.</strong> ${opts[canonIdx]}</div>
+            <div class="opt-label"><span class="opt-letter">${letters[dispIdx]}</span><span>${opts[canonIdx]}</span></div>
             <div class="opt-controls">
-              <button type="button" class="chip-btn minus" data-disp="${dispIdx}" disabled>−</button>
-              <span class="chip-count" id="cnt-${dispIdx}">0</span>
-              <button type="button" class="chip-btn plus" data-disp="${dispIdx}">+</button>
+              <button type="button" class="chip-btn minus" data-disp="${dispIdx}" aria-label="minus" disabled>−</button>
+              <span class="chip-count" id="cnt-${dispIdx}">0 (0%)</span>
+              <button type="button" class="chip-btn plus" data-disp="${dispIdx}" aria-label="plus">+</button>
             </div>
           </div>
-          <div class="chip-dots" id="dots-${dispIdx}">`;
+          <div class="chip-track">
+            <div class="chip-dots" id="dots-${dispIdx}">`;
         for (let k = 0; k < N; k++) {
           html += `<span class="chip-dot"></span>`;
         }
-        html += `</div></div>`;
+        html += `</div>
+            <div class="chip-mini-bar"><div class="chip-mini-fill" id="bar-${dispIdx}"></div></div>
+          </div>
+        </div>`;
       }
 
       html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;">
@@ -254,7 +267,9 @@
       const refreshUI = () => {
         const used = dispCounts.reduce((a, b) => a + b, 0);
         const rem = N - used;
-        remEl.textContent = isZh ? `剩余：${rem} 枚` : `Remaining: ${rem}`;
+        remEl.textContent = rem === 0
+          ? (isZh ? "✓ 12 枚已全部分完" : "✓ All 12 chips allocated")
+          : (isZh ? `待分配：${rem} 枚` : `Remaining: ${rem}`);
         remEl.classList.toggle("done", rem === 0);
         submitBtn.disabled = rem !== 0;
 
@@ -268,6 +283,8 @@
           plusBtn.disabled = rem === 0;
           const dots = display_element.querySelectorAll(`#dots-${d} .chip-dot`);
           dots.forEach((dot, idx) => dot.classList.toggle("filled", idx < c));
+          const fillBar = display_element.querySelector(`#bar-${d}`);
+          if (fillBar) fillBar.style.width = `${Math.round((c / N) * 100)}%`;
         }
       };
 

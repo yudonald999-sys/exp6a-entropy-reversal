@@ -1,4 +1,4 @@
-// Auto-generated from stimuli/stimuli_48_bilingual.json (single source of truth)
+// Auto-generated from stimuli/stimuli_48_bilingual.json (Exp6A Release v3 single source of truth)
 window.EXP6A_DATA = {
   "formal_48": [
     {
@@ -14,21 +14,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "The senior partner walked into the boardroom with a contract and sat at the head of the table, while the newly hired intern opened the folder and signed the legally binding approval as the sole authorized signatory under the emergency proxy.",
-      "en_question": "Who legally signed the binding approval?",
-      "en_options": [
-        "The senior partner at the head",
-        "The newly hired office intern",
-        "An external remote legal counsel",
-        "The visiting regional board chair"
-      ],
-      "zh_text": "资深合伙人拿着合同走进会议室并在主位落座，而刚入职的实习生打开文件夹，凭借紧急授权委托书作为唯一合法签字人签下了具有法律效力的批准文件。",
-      "zh_question": "谁依法签署了这份具有约束力的批准文件？",
+      "zh_text": "王总拿着合同走进会议室坐到主位，可今天出差前他把审批权全交给了小周，最后由刚转正的小周签字盖章，总监没到场。",
+      "zh_question": "这份合同最后是谁签字批准的？",
       "zh_options": [
-        "坐在主位的资深合伙人",
-        "刚入职的办公室实习生",
-        "远程参会的外部法务顾问",
-        "到访的区域董事会主席"
+        "坐在主位的王总",
+        "刚转正的员工小周",
+        "财务部的出纳员",
+        "分公司的销售总监"
+      ],
+      "en_text": "Director Chen brought the new contract and took the head seat, yet before his trip he gave full signing power to Sam, who signed while the VP stayed away.",
+      "en_question": "Who actually signed the approval form?",
+      "en_options": [
+        "Director Chen at the table",
+        "Sam, the junior staffer",
+        "A senior payroll accountant",
+        "The visiting vice president"
       ],
       "half_set": "A"
     },
@@ -45,21 +45,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Although Monday morning staff briefings are always held on the tenth floor, today's facilities notice moved the session to the basement archive because the tenth-floor projector failed, and no online stream was created.",
-      "en_question": "Where is today's briefing actually taking place?",
-      "en_options": [
-        "The tenth-floor conference room",
-        "The building's basement archive",
-        "The second-floor staff cafeteria",
-        "An online video conference stream"
-      ],
-      "zh_text": "尽管公司周一早间例会历来都在十楼大会议室召开，但因十楼投影仪突发故障，后勤通知已将今天的会议改至地下室档案室，且并未开设任何线上直播链接。",
-      "zh_question": "今天的晨会实际在哪个地点召开？",
+      "zh_text": "部门周一例会历来都在十楼会议室开。今天十楼投影仪坏了，行政群刚发通知改到一楼茶水间开，并且不开线上视频会议。",
+      "zh_question": "今天的周一例会在哪里开？",
       "zh_options": [
         "十楼的常规会议室",
-        "大楼地下室档案室",
-        "二楼的员工餐厅区",
-        "线上视频直播会议"
+        "一楼的公共茶水间",
+        "三楼的员工图书角",
+        "线上的视频会议室"
+      ],
+      "en_text": "Weekly Monday team meetings always happen on the tenth floor. Today the main projector broke, so the office manager moved everyone to the first-floor lounge and skipped any video call.",
+      "en_question": "Where is today's Monday meeting taking place?",
+      "en_options": [
+        "The tenth-floor meeting room",
+        "The first-floor staff lounge",
+        "The third-floor reading room",
+        "An online video call"
       ],
       "half_set": "B"
     },
@@ -76,21 +76,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "The quarterly sales report usually goes to the regional director first, yet due to the internal audit this month, the analyst sent the unedited file directly to the compliance officer and did not copy the director.",
-      "en_question": "Who directly received the unedited sales report this month?",
-      "en_options": [
-        "The regional sales director",
-        "The internal compliance officer",
-        "The human resources manager",
-        "The director and compliance officer"
-      ],
-      "zh_text": "公司每季度的销售汇总报告通常都会先呈交区域总监审阅，但由于本月启动了内部审计，分析师将未删改的原件直接发给了合规专员，并未抄送区域总监。",
-      "zh_question": "本月谁直接收到了这份未删改的销售报告？",
+      "zh_text": "月度业绩表平时都是先发给部门经理。这个月总部临时抽查，小赵把原始表格直接发给了审计组老李，没有发给部门经理。",
+      "zh_question": "这个月谁直接收到了原始业绩表？",
       "zh_options": [
-        "区域销售部门总监",
-        "内部审计合规专员",
-        "人力资源部门经理",
-        "总监和合规专员两人"
+        "平时的部门经理",
+        "审计组的老李",
+        "人事部的招聘专员",
+        "部门经理和老李两人"
+      ],
+      "en_text": "Monthly sales sheets normally go straight to the team manager first. During this month's headquarters spot check, Amy sent the raw file directly to auditor Ben, skipping the manager.",
+      "en_question": "Who directly received the raw sales sheet this month?",
+      "en_options": [
+        "The regular team manager",
+        "Auditor Ben in person",
+        "The office hiring coordinator",
+        "Both Ben and manager"
       ],
       "half_set": "A"
     },
@@ -107,21 +107,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "During the annual departmental shift swap, the night guard requested daytime hours, but HR assigned the daytime reception desk to the warehouse clerk instead and kept the guard on patrol without granting anyone paid leave.",
-      "en_question": "Who was assigned to the daytime reception desk?",
-      "en_options": [
-        "The night shift security guard",
-        "The daytime warehouse clerk",
-        "A temporary agency receptionist",
-        "A newly hired lobby assistant"
-      ],
-      "zh_text": "在公司年度部门轮岗调整期间，夜班保安主动申请调往白班，但人事部最终将白班前台岗位安排给了仓库管理员，让保安继续负责巡逻，且并未给任何人批带薪休假。",
-      "zh_question": "最终是谁被安排去值守白班前台岗位？",
+      "zh_text": "前台小孙请假回家，夜班保安老刘主动申请顶白班。不过人事最终安排库管员小马去值前台，让老刘继续巡逻，没招临时工。",
+      "zh_question": "今天是谁去值守白班前台的？",
       "zh_options": [
-        "原本值夜班的保安",
-        "白班的仓库管理员",
-        "劳务派遣临时前台",
-        "新入职的大堂助理"
+        "夜班保安老刘",
+        "库管员小马",
+        "请假回家的前台",
+        "外面找的临时工"
+      ],
+      "en_text": "When the front receptionist took personal leave, night guard Dan asked for the day desk. Instead, HR placed stock clerk Leo there, kept Dan on patrol, and hired no temp.",
+      "en_question": "Who is covering the front desk today?",
+      "en_options": [
+        "Night guard Dan",
+        "Stock clerk Leo",
+        "The returning front receptionist",
+        "An outside temp worker"
       ],
       "half_set": "B"
     },
@@ -138,21 +138,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "After the product launch ended, Maya told Daniel that she had finally handed the draft proposal to the lead engineer before he left the office, and she confirmed that neither the marketing team nor any outside client saw it.",
-      "en_question": "Who left the office shortly after the draft was handed over?",
-      "en_options": [
-        "The lead project engineer",
-        "Daniel, Maya's colleague",
-        "The marketing team manager",
-        "An outside project client"
-      ],
-      "zh_text": "产品发布会结束后，林梅告诉陈丹，她终于在对方离开办公室前把提案初稿交给了主程工程师，同时确认市场团队和外部客户都没有见过这份稿件。",
-      "zh_question": "在交稿前后离开办公室的“对方”指的是谁？",
+      "zh_text": "小陈在群里发消息说“材料已经放张姐工位上了”。我们这层楼正好有两位张姐，小陈平时和她俩对接一样多，唯独老王休假不在。",
+      "zh_question": "小陈把材料放到了谁的工位上？",
       "zh_options": [
-        "收到初稿的主程工程师",
-        "与林梅交谈的同事陈丹",
-        "市场团队的部门负责人",
-        "合作项目的外部客户方"
+        "财务组的张姐",
+        "人事组的张姐",
+        "前台的值班同事",
+        "同楼层的老王"
+      ],
+      "en_text": "Maya posted in group chat, 'I left the printed slides on Alex's desk.' Two colleagues named Alex sit on our floor and partner with Maya equally, while Paul is on leave.",
+      "en_question": "Whose desk did Maya leave the printed slides on?",
+      "en_options": [
+        "Alex from the finance team",
+        "Alex from the design team",
+        "The front-desk receptionist",
+        "Paul from the same floor"
       ],
       "half_set": "A"
     },
@@ -169,21 +169,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "The headquarters bulletin announces that Friday's design workshop is open to experienced engineers and architects across all product teams, while noting that regional sales representatives and part-time summer interns will attend a separate orientation next week.",
-      "en_question": "Who is invited to attend Friday's design workshop?",
-      "en_options": [
-        "Experienced engineers and experienced architects",
-        "Experienced engineers and architects of any level",
-        "Human resources officers from branch offices",
-        "Regional sales staff and part-time interns"
-      ],
-      "zh_text": "总部公告宣布，周五的设计工作坊面向各产品团队的资深工程师和架构师开放，同时注明各地销售代表和兼职暑期实习生将在下周参加另一场独立的入职培训。",
-      "zh_question": "按这份公告的字面表述，哪些人员受邀参加周五的工作坊？",
+      "zh_text": "散会后林梅对大刘说：“我赶在他下班前把方案交给了技术主管。”她顺口提到，市场部同事和外包顾问今天都没见过这份稿子。",
+      "zh_question": "林梅话里赶在下班前的“他”指的是谁？",
       "zh_options": [
-        "资深工程师和资深架构师",
-        "资深工程师及各资历架构师",
-        "各地分公司的人事专员",
-        "销售代表和兼职暑期实习生"
+        "拿到方案的技术主管",
+        "听林梅说话的大刘",
+        "市场部的普通同事",
+        "合作的外包顾问"
+      ],
+      "en_text": "After the afternoon meeting, Nina told Mark that she had handed the proposal to the lead engineer before he left work, adding that neither sales staff nor outside clients saw it.",
+      "en_question": "Who left work right after the handover?",
+      "en_options": [
+        "The lead engineer",
+        "Mark, Nina's listener",
+        "A sales team member",
+        "An outside client"
       ],
       "half_set": "B"
     },
@@ -200,21 +200,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "At the start of the retreat, the CEO remarked that the new policy was approved by an employee from Finance, Design, or Operations—all three divisions voted in favor—while Legal formally abstained and could not have signed off.",
-      "en_question": "Which division did the approving employee come from?",
-      "en_options": [
-        "The Finance division",
-        "The Design division",
-        "The Operations division",
-        "The Legal division"
-      ],
-      "zh_text": "部门团建开始时，总裁提到新制度是由财务部、设计部或运营部的一位代表拍板通过的，这三个部门全都投了赞成票，而法务部正式弃权，绝不可能签批。",
-      "zh_question": "拍板通过新制度的那位员工来自哪个部门？",
+      "zh_text": "早会上老板提到，新班车方案是研发、运营或客服其中一个组的代表提出来的，这三组都交了提案，而行政部这次没交任何建议。",
+      "zh_question": "这个新班车方案是哪个部门提出来的？",
       "zh_options": [
-        "公司的财务部门",
-        "公司的设计部门",
-        "公司的运营部门",
-        "公司的法务部门"
+        "公司的研发组",
+        "公司的运营组",
+        "公司的客服组",
+        "公司的行政部"
+      ],
+      "en_text": "At the morning briefing, the boss noted that the new shuttle plan came from Product, Support, or Ops—all three groups submitted ideas—while Legal sent in no proposal at all.",
+      "en_question": "Which department proposed the new shuttle plan?",
+      "en_options": [
+        "The Product group",
+        "The Support group",
+        "The Ops group",
+        "The Legal team"
       ],
       "half_set": "A"
     },
@@ -231,21 +231,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "A sticky note on the shared printer said 'Fixed this morning' with no signature; Alice, Ben, and Carlos all arrived early with tools, whereas Nadia was away on a business trip all week and never entered the building.",
-      "en_question": "Who left the note after fixing the printer?",
-      "en_options": [
-        "Alice, an office colleague",
-        "Ben, an office colleague",
-        "Carlos, an office colleague",
-        "Nadia, an office colleague"
-      ],
-      "zh_text": "公用打印机上贴着一张未署名的便签写着“今早已修好”；爱丽丝、本和卡洛斯三人一早都带了工具来过办公室，而娜迪亚整周都在外地出差，根本没进过大楼。",
-      "zh_question": "是谁修好打印机并留下了这张便签？",
+      "zh_text": "公用打印机上贴着张没签名的纸条写着“卡纸已修好”。一早小林、阿强和周姐都带着工具来过，唯独赵哥整周出差没进过公司。",
+      "zh_question": "是谁修好了打印机并留了纸条？",
       "zh_options": [
-        "同办公室的爱丽丝",
-        "同办公室的同事本",
-        "同办公室的卡洛斯",
-        "同办公室的娜迪亚"
+        "同部门的小林",
+        "同部门的阿强",
+        "同部门的周姐",
+        "同部门的赵哥"
+      ],
+      "en_text": "An unsigned note on the office printer says 'Paper jam fixed.' Kate, Omar, and Tina all arrived early with tools today, whereas Ray is away on a trip all week.",
+      "en_question": "Who fixed the printer and left the note?",
+      "en_options": [
+        "Office colleague Kate",
+        "Office colleague Omar",
+        "Office colleague Tina",
+        "Office colleague Ray"
       ],
       "half_set": "B"
     },
@@ -262,21 +262,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "The courier almost always leaves parcels neatly on the front porch, yet today the delivery tracking photo clearly shows the box tucked inside the side-alley electric meter locker, and the lobby desk confirmed they rejected all packages.",
-      "en_question": "Where was the parcel actually placed today?",
-      "en_options": [
-        "On the front house porch",
-        "In the side-alley meter locker",
-        "With the next-door neighbor",
-        "At the apartment lobby desk"
-      ],
-      "zh_text": "快递员平时几乎总把包裹整齐地放在前门廊下，但今天的物流签收照片清楚显示箱子被塞进了侧巷的电表箱里，且公寓大堂前台也证实今天拒收了所有快递包裹。",
-      "zh_question": "今天的包裹实际被放在了哪里？",
+      "zh_text": "快递平时总放在家门口鞋柜上。今天签收照片清清楚楚拍到箱子放进了楼道消防栓旁边的快递箱里，物业前台今天也拒收了包裹。",
+      "zh_question": "今天的快递包裹实际放在哪里？",
       "zh_options": [
-        "房屋前门廊的地面",
-        "侧巷的电表箱内部",
+        "家门口的鞋柜上",
+        "楼道旁的快递箱里",
         "隔壁邻居家的门口",
-        "公寓大堂前台处"
+        "小区的物业前台处"
+      ],
+      "en_text": "Delivery drivers almost always drop parcels neatly on the front porch. Today the tracking photo clearly shows the box inside the side-gate locker, and the lobby desk refused all packages.",
+      "en_question": "Where was today's parcel actually placed?",
+      "en_options": [
+        "On the front porch",
+        "Inside the side-gate locker",
+        "At the neighbor's door",
+        "At the lobby desk"
       ],
       "half_set": "A"
     },
@@ -293,21 +293,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Every guest naturally expected the chef to serve hot soup first at the winter banquet, but because the kitchen stove tripped a breaker, staff brought out chilled fruit tarts first and served no bread basket at all.",
-      "en_question": "What dish was served first at the banquet?",
-      "en_options": [
-        "The hot winter banquet soup",
-        "The chilled seasonal fruit tarts",
-        "The warm garlic bread basket",
-        "The oven-grilled lamb chops"
-      ],
-      "zh_text": "这场冬日正式宴会上所有宾客都以为厨师会先上热汤，但由于后厨主灶具突然跳闸断电，服务员先给每桌端上了冰镇水果挞，并且全程没有提供任何面包篮。",
-      "zh_question": "这场宴会最先上桌的是哪道菜品？",
+      "zh_text": "大冬天请客吃饭，客人们都以为会先上热汤暖身。结果后厨煤气灶突然打不着火，服务员只好先上了冰镇水果拼盘，连馒头也没上。",
+      "zh_question": "这顿饭最先端上桌的是什么？",
       "zh_options": [
-        "冬日宴会的热汤",
-        "冰镇季节水果挞",
-        "热腾腾蒜香面包篮",
-        "刚出炉的烤羊排"
+        "热气腾腾的炖汤",
+        "冰镇的水果拼盘",
+        "刚出炉的烤鸭卷",
+        "松软的白面馒头"
+      ],
+      "en_text": "All guests at the winter dinner naturally expected hot soup first. Because the kitchen stove tripped a breaker, servers brought out chilled fruit tarts first and served no bread rolls.",
+      "en_question": "What dish came out to the table first?",
+      "en_options": [
+        "The hot winter soup",
+        "The chilled fruit tarts",
+        "The roast chicken platter",
+        "The warm bread rolls"
       ],
       "half_set": "B"
     },
@@ -324,21 +324,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "The airport shuttle normally departs from Terminal 1 every twenty minutes, but during the runway resurfacing this afternoon all buses pick up passengers solely at the cargo gate, and Terminal 1 bays are fenced off.",
-      "en_question": "Where must passengers board the airport shuttle this afternoon?",
-      "en_options": [
-        "The regular Terminal 1 bay",
-        "The airport's cargo gate",
-        "The underground rail platform",
-        "The Terminal 1 outer curb"
-      ],
-      "zh_text": "机场接驳车通常每二十分钟从一号航站楼发车，但今天下午跑道翻修期间，所有班车仅在货运大门处接客，一号航站楼停靠位已全部拉起围栏封闭。",
-      "zh_question": "今天下午旅客必须在哪个位置乘坐机场接驳车？",
+      "zh_text": "机场免费摆渡车平时都在一号楼门口发车。今天下午门口修路拉起了围挡，所有乘客统一改到西侧大巴停车场坐车，一号楼不停车。",
+      "zh_question": "今天下午要去哪里坐机场摆渡车？",
       "zh_options": [
-        "一号航站楼常规车位",
-        "机场东侧的货运大门",
-        "地下轨道交通站台",
-        "一号航站楼外侧路边"
+        "一号楼门口站牌",
+        "西侧大巴停车场",
+        "地下地铁换乘口",
+        "一号楼北侧路边"
+      ],
+      "en_text": "Free airport shuttles normally pick up departing riders at Terminal 1. Because road crews fenced off Terminal 1 this afternoon, every bus now loads only at the west parking lot.",
+      "en_question": "Where must riders board the shuttle this afternoon?",
+      "en_options": [
+        "The Terminal 1 curb",
+        "The west parking lot",
+        "The underground subway concourse",
+        "The Terminal 1 lane"
       ],
       "half_set": "A"
     },
@@ -355,21 +355,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Tom carefully packed his heavy raincoat because the morning forecast warned of heavy downpours, yet by noon the storm shifted offshore and he actually wore his sunglasses on the sunny trail without ever touching his umbrella.",
-      "en_question": "What gear did Tom actually use on the trail at noon?",
-      "en_options": [
-        "His heavy storm raincoat",
-        "His dark trail sunglasses",
-        "His thermal winter gloves",
-        "His folding rain umbrella"
-      ],
-      "zh_text": "因早间气象台预报称今天会有持续强降雨，汤姆仔细把厚雨衣塞进了背包；然而到了中午风暴转向外海，他在晴朗的步道上实际戴上了太阳镜，自始至终没碰雨伞。",
-      "zh_question": "中午在步道上行走时，汤姆实际使用了哪件装备？",
+      "zh_text": "早上天气预报说有大雨，阿明特意往包里塞了雨衣。谁知中午云散了太阳特别晒，他在山路上全程戴着墨镜，连折叠伞都没掏出来。",
+      "zh_question": "中午爬山时阿明实际用了哪件东西？",
       "zh_options": [
-        "背包里的厚雨衣",
-        "随身佩戴的太阳镜",
-        "防寒的滑雪手套",
-        "随身带的折叠雨伞"
+        "包里的防雨雨衣",
+        "遮太阳的墨镜",
+        "防风的厚手套",
+        "随身带的折叠伞"
+      ],
+      "en_text": "Tom carefully packed a raincoat after the morning heavy storm forecast. By noon the clouds cleared into bright sunshine, so he wore his sunglasses on the hike and ignored his umbrella.",
+      "en_question": "What item did Tom actually use on the hike at noon?",
+      "en_options": [
+        "His packed rain jacket",
+        "His dark trail sunglasses",
+        "His warm wool gloves",
+        "His folding rain umbrella"
       ],
       "half_set": "B"
     },
@@ -386,21 +386,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "A chalkboard outside the neighborhood bakery reads, 'Take home half-price croissants and muffins every evening after six,' while the cashier confirmed at checkout that artisan sourdough loaves and bottled juices stay at full price all night.",
-      "en_question": "Which items are discounted after six o'clock?",
-      "en_options": [
-        "Both croissants and muffins at half price",
-        "Half-price croissants and regular muffins",
-        "Freshly baked cinnamon breakfast rolls",
-        "Artisan sourdough loaves and bottled juices"
-      ],
-      "zh_text": "社区面包店门口的黑板写着“每晚六点后可享半价牛角包和松饼”，结账时收银员同时确认，店里的手工酸种面包和各类瓶装果汁整个傍晚均按原价出售。",
-      "zh_question": "傍晚六点之后，店里哪些商品享受半价优惠？",
+      "zh_text": "下班路上老张发微信说：“晚饭顺路买了你爱吃的那家卤味。”小区门口正巧有两家老牌卤味店，他平时一样常去，唯独不买凉菜摊。",
+      "zh_question": "老张这顿卤味是在哪家买的？",
       "zh_options": [
-        "牛角包和松饼两者均半价",
-        "半价牛角包加原价松饼",
-        "门店现烤的肉桂面包卷",
-        "手工酸种面包和瓶装果汁"
+        "门口东边的老卤味店",
+        "门口西边的老卤味店",
+        "商场二楼的炸鸡店",
+        "小区旁边的凉菜摊"
+      ],
+      "en_text": "On the drive home from work, Mike texted, 'I grabbed dinner from your favorite taco spot.' Two taco shops sit right by our block and he visits both equally, never the burger joint.",
+      "en_question": "Which place did Mike buy dinner from?",
+      "en_options": [
+        "The east-side taco shop",
+        "The west-side taco shop",
+        "The downtown noodle bar",
+        "The nearby burger joint"
       ],
       "half_set": "A"
     },
@@ -417,21 +417,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "Right before heading to the airport, Clara texted her roommate, 'I left the spare apartment keys inside the canvas bag by the front door,' where both a blue tote and a gray duffel sit, while confirming her winter coat and purse are empty.",
-      "en_question": "Where are the spare apartment keys right now?",
-      "en_options": [
-        "Inside the blue canvas tote by the door",
-        "Inside the gray canvas duffel by the door",
-        "Hanging on the kitchen wall key hook",
-        "Inside Clara's winter coat or purse"
-      ],
-      "zh_text": "动身去机场前，克莱拉给室友发短信说“我把备用公寓钥匙留在玄关的帆布包里了”，而玄关并排摆着蓝色托特包和灰色旅行袋，同时她确认外套和手提包都是空的。",
-      "zh_question": "这串备用公寓钥匙目前究竟在哪里？",
+      "zh_text": "出门坐高铁前，小雪留言说“备用钥匙放进门那只帆布包里了”。玄关并排挂着一蓝一灰两只帆布包，她同时确认大衣兜里是空的。",
+      "zh_question": "这串备用钥匙现在放在哪里？",
       "zh_options": [
-        "玄关处的蓝色帆布托特包里",
-        "玄关处的灰色帆布旅行袋里",
-        "挂在厨房墙面的钥匙挂钩上",
-        "克莱拉的冬装外套或手提包里"
+        "玄关的蓝色帆布包里",
+        "玄关的灰色帆布包里",
+        "客厅茶几的抽屉里",
+        "小雪的大衣口袋里"
+      ],
+      "en_text": "Before her train, Clara texted, 'I put the spare keys in the canvas bag by the door.' Both a blue tote and a gray duffel hang there, while her coat is empty.",
+      "en_question": "Where are the spare house keys right now?",
+      "en_options": [
+        "Inside the blue canvas bag",
+        "Inside the gray canvas bag",
+        "In the kitchen table drawer",
+        "Inside Clara's coat pocket"
       ],
       "half_set": "B"
     },
@@ -448,21 +448,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "One of the three identical carry-on bags—red, green, or yellow—contains the camera tripod, as all three passed the same scanner together, whereas the black checked trunk was inspected and confirmed completely empty of camera gear.",
+      "zh_text": "红、绿、黄三只一模一样的登机箱一起过了安检，相机三脚架就装在其中一只里，而黑色大托运箱刚才打开检查过，里面没有三脚架。",
+      "zh_question": "相机三脚架装在哪一只箱子里？",
+      "zh_options": [
+        "红色的登机行李箱",
+        "绿色的登机行李箱",
+        "黄色的登机行李箱",
+        "黑色的托运大皮箱"
+      ],
+      "en_text": "Three identical carry-on bags—red, green, and yellow—went through airport security together with the tripod inside one, while the black checked trunk was opened and held no camera gear.",
       "en_question": "Which bag contains the camera tripod?",
       "en_options": [
         "The red carry-on bag",
         "The green carry-on bag",
         "The yellow carry-on bag",
         "The black checked trunk"
-      ],
-      "zh_text": "红、绿、黄三只外观完全相同的登机箱刚才一起过了安检，其中某一只装有相机三脚架，而黑色托运大箱已经开箱检查并确认里面没有任何摄影器材。",
-      "zh_question": "相机三脚架装在哪一只行李箱里？",
-      "zh_options": [
-        "红色的登机行李箱",
-        "绿色的登机行李箱",
-        "黄色的登机行李箱",
-        "黑色的托运大皮箱"
       ],
       "half_set": "A"
     },
@@ -479,21 +479,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "The dinner reservation confirmation states only that the table is booked for 7:00 PM at an Italian, Thai, or Greek bistro on Maple Street, and explicitly rules out the seafood grill because it is closed on Tuesdays.",
-      "en_question": "Which restaurant holds the 7:00 PM dinner reservation?",
-      "en_options": [
-        "The Italian bistro on Maple",
-        "The Thai bistro on Maple",
-        "The Greek bistro on Maple",
-        "The seafood grill on Maple"
-      ],
-      "zh_text": "这份晚餐预订确认回执只写明晚上七点定在枫树街的一家意大利菜、泰国菜或希腊菜小馆，并明确排除了那家每周二闭店歇业的海鲜烧烤店。",
-      "zh_question": "晚上七点的晚餐订在了哪一家餐厅？",
+      "zh_text": "聚餐短信只说今晚七点定在梧桐路的川菜、粤菜或云南菜馆之一，并顺带说明路口那家海鲜烧烤店周二休息，肯定不是去那儿。",
+      "zh_question": "今晚七点的聚餐订在了哪家店？",
       "zh_options": [
-        "枫树街的意大利小馆",
-        "枫树街的泰国菜小馆",
-        "枫树街的希腊菜小馆",
-        "枫树街的海鲜烧烤店"
+        "梧桐路的川菜馆",
+        "梧桐路的粤菜馆",
+        "梧桐路的云南菜馆",
+        "路口的海鲜烧烤店"
+      ],
+      "en_text": "The invite only says 7 PM at an Italian, Thai, or Greek spot on Oak Street, adding that the corner seafood grill is closed Tuesdays so we are skipping it.",
+      "en_question": "Which restaurant holds tonight's 7 PM reservation?",
+      "en_options": [
+        "The Oak Street Italian spot",
+        "The Oak Street Thai spot",
+        "The Oak Street Greek spot",
+        "The corner seafood grill"
       ],
       "half_set": "B"
     },
@@ -510,21 +510,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "When Leo finished his violin solo, his sister sighed loudly and shook her head, then hugged him tightly and exclaimed with tears of joy that it was the most moving performance she had ever heard, without a trace of sarcasm.",
-      "en_question": "How did Leo's sister genuinely feel about his performance?",
-      "en_options": [
-        "Disappointed with his solo",
-        "Deeply moved and delighted",
-        "Completely bored and distracted",
-        "Amused with quiet sarcasm"
-      ],
-      "zh_text": "利奥拉完小提琴独奏后，他姐姐长叹一口气摇了摇头，随即紧紧抱住他、喜极而泣地赞叹这是她听过最动人的演奏，言语间没有一丝反讽。",
-      "zh_question": "利奥的姐姐对这场演奏的真实感受是什么？",
+      "zh_text": "小宇拉完小提琴独奏，姐姐长叹一口气摇摇头，随即红着眼眶紧紧抱住他，夸这是她听过最感人的琴声，眼里全是真心赞叹没有反话。",
+      "zh_question": "姐姐对小宇这场演奏的真实感受是什么？",
       "zh_options": [
-        "对独奏感到失望挑剔",
-        "深受感动并由衷欣喜",
-        "觉得无聊且心不在焉",
-        "带着轻微反讽来打趣"
+        "觉得拉得不好很失望",
+        "深受感动并真心赞叹",
+        "听着觉得无聊想走神",
+        "故意说反话来调侃他"
+      ],
+      "en_text": "When Leo finished his violin solo, his sister sighed and shook her head, then hugged him with happy tears and called it the most moving music she had ever heard, with zero sarcasm.",
+      "en_question": "How did Leo's sister genuinely feel about the solo?",
+      "en_options": [
+        "Disappointed with his playing",
+        "Deeply moved and delighted",
+        "Bored and barely listening",
+        "Teasing him with sarcasm"
       ],
       "half_set": "A"
     },
@@ -541,21 +541,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "At the wedding toast, the bride's father usually delivers the opening speech, yet this evening he stayed quietly seated while the groom's younger sister stepped up to give the sole welcome address, and the best man did not speak.",
-      "en_question": "Who delivered the welcome address at the wedding?",
+      "zh_text": "婚宴开场按习俗一般由新娘爸爸致辞。今晚岳父安安静静坐在台下喝茶，上台作唯一欢迎发言的是新郎的亲妹妹，伴郎全程也没上台。",
+      "zh_question": "这场婚宴上是谁上台致欢迎辞的？",
+      "zh_options": [
+        "坐在台下的新娘爸爸",
+        "新郎的亲妹妹",
+        "现场的婚礼司仪",
+        "全程陪同的伴郎"
+      ],
+      "en_text": "By tradition, the bride's father gives the opening toast. Tonight he stayed seated smiling while the groom's younger sister gave the sole speech, and the best man stayed quiet.",
+      "en_question": "Who gave the welcome speech at the wedding?",
       "en_options": [
         "The bride's own father",
         "The groom's younger sister",
         "The hired wedding planner",
         "The groom's best man"
-      ],
-      "zh_text": "婚宴敬酒环节通常由新娘父亲致开场辞，但今晚他安静地坐在席间，由新郎的妹妹走上台发表了唯一的欢迎致辞，伴郎全程并未发言。",
-      "zh_question": "这场婚宴上是谁发表了欢迎致辞？",
-      "zh_options": [
-        "新娘本人的父亲",
-        "新郎年幼的妹妹",
-        "受聘的婚礼策划师",
-        "新郎身旁的伴郎"
       ],
       "half_set": "B"
     },
@@ -572,21 +572,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Although the host smiled and invited everyone to stay for dessert, she explicitly added that the last ferry leaves in ten minutes and handed each guest their coat so they would leave immediately rather than sit down for cake.",
-      "en_question": "What does the host actually want the guests to do right now?",
+      "zh_text": "晚饭后主人客气地问大家要不要留下来吃蛋糕，可紧接着提醒末班地铁十分钟后停运，还顺手把外套递给了每位客人，示意赶紧出发。",
+      "zh_question": "主人此刻真正希望客人们怎么做？",
+      "zh_options": [
+        "再坐一小时慢慢吃蛋糕",
+        "穿上外套赶紧去赶地铁",
+        "留下来一起收拾碗筷",
+        "重新落座切开生日蛋糕"
+      ],
+      "en_text": "The host politely offered dessert, yet immediately added that the last train leaves in ten minutes and handed guests their coats so they would head out right away instead of eating cake.",
+      "en_question": "What does the host actually want the guests to do now?",
       "en_options": [
         "Stay longer for dessert",
-        "Leave immediately for the ferry",
-        "Help wash dinner plates",
-        "Sit down for fresh cake"
-      ],
-      "zh_text": "尽管女主人微笑着客气请大家留下来吃甜点，但她紧接着明确提醒末班渡轮十分钟后就开船，并把外套逐一递给客人，示意大家立刻动身而非落座吃蛋糕。",
-      "zh_question": "女主人此刻真正希望客人们怎么做？",
-      "zh_options": [
-        "再多留一会儿吃甜点",
-        "立刻动身去赶末班船",
-        "留下来帮忙洗净餐盘",
-        "马上落座切蛋糕品尝"
+        "Leave now for the train",
+        "Help wash the dinner dishes",
+        "Sit back down for cake"
       ],
       "half_set": "A"
     },
@@ -603,21 +603,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "The regional championship trophy was widely expected to go straight to the undefeated veteran, yet after the intense final round the judges unanimously awarded first place to the eighteen-year-old newcomer, and no tie-breaker was ever declared.",
+      "zh_text": "乒乓球决赛前大家都觉得全胜的老冠军稳赢。结果打完最后一局，裁判一致判十八岁的小将夺得唯一冠军奖杯，并没有加赛算平局。",
+      "zh_question": "最后是谁拿走了这次比赛的冠军奖杯？",
+      "zh_options": [
+        "此前全胜的老冠军",
+        "十八岁的年轻小将",
+        "去年比赛的亚军",
+        "两人平分冠军奖杯"
+      ],
+      "en_text": "Everyone in the hall expected the undefeated veteran to take the trophy. After the intense last round, however, the judges unanimously gave first place to the eighteen-year-old rookie with no tie.",
       "en_question": "Who won the championship trophy?",
       "en_options": [
-        "The undefeated senior veteran",
-        "The eighteen-year-old newcomer",
-        "The previous season's runner-up",
-        "Both finalists sharing first place"
-      ],
-      "zh_text": "外界赛前普遍以为这座区域锦标赛冠军奖杯将归属保持全胜纪录的老将，但激烈决赛轮结束后，裁判组一致将第一名授予了十八岁的新秀，且并未宣布加赛平分。",
-      "zh_question": "最终是谁捧走了冠军奖杯？",
-      "zh_options": [
-        "此前全胜的资深老将",
-        "年仅十八岁的年轻新秀",
-        "上个赛季的卫冕亚军",
-        "两位决赛选手共享冠军"
+        "The undefeated veteran player",
+        "The eighteen-year-old rookie",
+        "Last season's runner-up player",
+        "Both players in tie"
       ],
       "half_set": "B"
     },
@@ -634,21 +634,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "After taking a small bite of her friend's homemade chili-chocolate cake, Hannah gently set her fork down, paused briefly, and remarked softly, 'Well, this recipe certainly has a bold personality,' before adding that it was anything but bland.",
-      "en_question": "What was Hannah's actual reaction to the cake?",
-      "en_options": [
-        "Polite dislike behind a diplomatic remark",
-        "Genuine admiration for its bold flavor",
-        "Mild allergic reaction to the cocoa",
-        "Impression that the cake tasted bland"
-      ],
-      "zh_text": "浅尝了一口朋友自制的辣椒巧克力蛋糕后，汉娜轻轻放下叉子，停顿片刻温和地说道：“嗯，这个配方确实很有个性”，接着又补充说它绝对算不上清淡。",
-      "zh_question": "汉娜对这块蛋糕的真实评价是什么？",
+      "zh_text": "尝了一口朋友自创的辣味巧克力蛋糕，小敏慢慢放下勺子，停了两秒微笑着说：“嗯，这味道确实挺有想法。”接着补了一句绝对不寡淡。",
+      "zh_question": "小敏对这块蛋糕的真实想法是什么？",
       "zh_options": [
-        "委婉掩饰对味道的不太喜欢",
-        "由衷欣赏它大胆独特的风味",
-        "对蛋糕里的可可粉轻微过敏",
-        "觉得这块蛋糕清淡寡淡无味"
+        "不太喜欢，客气圆场",
+        "真心觉得有创意好吃",
+        "对蛋糕里的坚果过敏",
+        "觉得蛋糕清淡没味道"
+      ],
+      "en_text": "After tasting her friend's spicy chocolate cake, Hannah set her fork down, paused, and smiled: 'Well, it certainly has a bold personality,' before adding that it was definitely not bland.",
+      "en_question": "What was Hannah's real reaction to the cake?",
+      "en_options": [
+        "Polite dislike behind a smile",
+        "Genuine praise for bold flavor",
+        "A sudden nut allergy flare-up",
+        "Feeling the cake was bland"
       ],
       "half_set": "A"
     },
@@ -665,21 +665,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "During the book club discussion, Owen leaned over and told Sarah that Mark had sharply criticized her essay because he had misread the central argument, while noting that Sarah's own presentation of the thesis was crystal clear.",
-      "en_question": "According to Owen's remark, who misread the central argument?",
-      "en_options": [
-        "Mark, who criticized the essay",
-        "Owen, who relayed the remark",
-        "The book club meeting host",
-        "Sarah, the author of the essay"
-      ],
-      "zh_text": "读书会讨论期间，欧文凑近告诉莎拉，马克严厉批评了她的书评是因为他看错了核心论点，同时提到莎拉本人对论文主旨的表述其实非常清晰。",
-      "zh_question": "按欧文的说法，究竟是谁看错了核心论点？",
+      "zh_text": "读书会上，老吴凑过来对小雅说：“大伟刚才挑了你文章的刺，是因为他没看懂中心意思。”大家倒都公认小雅自己把观点写得很明白。",
+      "zh_question": "老吴话里没看懂中心意思的“他”指谁？",
       "zh_options": [
-        "提出严厉批评的马克",
-        "转述这番评价的欧文",
-        "负责主持讨论的组织者",
-        "撰写这篇书评的莎拉"
+        "刚才挑刺的大伟",
+        "转述这话的老吴",
+        "读书会的主持人",
+        "写这篇文章的小雅"
+      ],
+      "en_text": "During book club, Owen leaned over and told Sarah that Mark sharply criticized her essay because he missed the main point, though everyone agreed Sarah wrote her thesis very clearly.",
+      "en_question": "According to Owen, who missed the main point?",
+      "en_options": [
+        "Mark, who criticized it",
+        "Owen, who made the remark",
+        "The book club host",
+        "Sarah, who wrote the essay"
       ],
       "half_set": "B"
     },
@@ -696,21 +696,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "An unsigned bouquet arrived at the theater dressing room with a card saying 'Bravo!'; the actress's brother, former coach, and stage manager were all in the audience tonight, while her cousin lives overseas and never sends flowers.",
+      "zh_text": "演出散场后，化妆间收到一束没写名字的鲜花。今晚女主唱的哥哥、老同学和乐队鼓手都在台下，而她表姐常住国外，从来不送花。",
+      "zh_question": "这束没署名的鲜花是谁送来的？",
+      "zh_options": [
+        "女主唱的亲哥哥",
+        "女主唱的老同学",
+        "乐队的鼓手伙伴",
+        "女主唱的亲表姐"
+      ],
+      "en_text": "An unsigned bouquet arrived backstage after the show. The singer's brother, college friend, and drummer were all in the crowd, while her cousin lives abroad and never sends flowers.",
       "en_question": "Who sent the unsigned bouquet?",
       "en_options": [
-        "The actress's older brother",
-        "The actress's former coach",
-        "The theater stage manager",
-        "The actress's younger cousin"
-      ],
-      "zh_text": "演出结束后剧院化妆间收到一束未署名的鲜花，卡片只写着“精彩！”；今晚女演员的哥哥、前任教练和舞台监督都在观众席，而她的表姐常居海外从不送花。",
-      "zh_question": "这束未署名的鲜花是谁送来的？",
-      "zh_options": [
-        "女演员的亲哥哥",
-        "女演员的前教练",
-        "剧院的舞台监督",
-        "女演员的亲表姐"
+        "The singer's brother",
+        "The singer's college friend",
+        "The band's drummer",
+        "The singer's cousin"
       ],
       "half_set": "A"
     },
@@ -727,21 +727,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "Jason canceled his Saturday hiking plan with a brief text saying 'Something came up at home'; it could equally be a plumbing leak, a surprise visit from relatives, or a sudden cold, as he explicitly wrote it had nothing to do with work.",
-      "en_question": "Why did Jason cancel his Saturday hike?",
-      "en_options": [
-        "A sudden home plumbing leak",
-        "A surprise visit from relatives",
-        "Coming down with a cold",
-        "A weekend work overtime task"
-      ],
-      "zh_text": "杰森发了条简短短信“家里临时有事”取消了周六徒步；这同样可能是水管漏水、亲戚突然来访或突发感冒，因为他明确写了一句“跟公司加班毫无关系”。",
-      "zh_question": "杰森取消周六徒步计划的原因是什么？",
+      "zh_text": "老郑发微信说“家里临时有事”取消了周六爬山。家里漏水、亲戚突访或突然感冒都有可能，因为他特意补了一句“跟公司加班无关”。",
+      "zh_question": "老郑取消周六爬山的原因是什么？",
       "zh_options": [
-        "家里突发水管漏水",
-        "亲戚突然登门来访",
-        "突然感冒身体不适",
-        "公司安排的周末加班"
+        "家里水管突然漏水",
+        "亲戚突然上门来访",
+        "自己突然着凉感冒",
+        "公司临时安排加班"
+      ],
+      "en_text": "Jason texted 'Something came up at home' to cancel Saturday's hike. A pipe leak, surprise relatives, or a sudden cold are equally likely, as he wrote it was not work.",
+      "en_question": "Why did Jason cancel Saturday's hike?",
+      "en_options": [
+        "A home plumbing leak",
+        "A surprise family visit",
+        "Coming down with a cold",
+        "Weekend overtime at work"
       ],
       "half_set": "B"
     },
@@ -758,21 +758,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "GPS maps usually route drivers across the main suspension bridge to reach the harbor, but tonight the bridge deck is closed for inspection, so police diverted every car through the northern tunnel and barred the ferry dock.",
-      "en_question": "Which route are cars taking to reach the harbor tonight?",
-      "en_options": [
-        "Across the main suspension bridge",
-        "Through the northern road tunnel",
-        "Along the southern coastal road",
-        "Onto the harbor car ferry"
-      ],
-      "zh_text": "导航软件平时总引导车辆走主悬索桥去港口，但今晚桥面封闭检修，交警已将所有车辆改道引导至北侧隧道通行，并同时封闭了轮渡码头入口。",
-      "zh_question": "今晚驶往港口的车辆实际走哪条路线？",
+      "zh_text": "去江对岸平时导航都让走跨江大桥。今晚大桥路面抢修封道，交警把所有私家车全都指挥进了北侧过江隧道，轮渡码头今晚也停航了。",
+      "zh_question": "今晚开车去江对岸实际走哪条路？",
       "zh_options": [
-        "驶过港口主悬索桥",
-        "改道穿过北侧隧道",
-        "绕行南侧滨海公路",
-        "驶上港口汽车轮渡"
+        "照常走跨江大桥",
+        "改道走北侧过江隧道",
+        "绕行南侧环城高架",
+        "开去码头坐汽车轮渡"
+      ],
+      "en_text": "Maps usually send drivers over the main river bridge. Tonight the bridge deck is closed for repairs, so police routed cars through the north tunnel and shut the ferry.",
+      "en_question": "Which route are cars taking to the harbor tonight?",
+      "en_options": [
+        "Over the main river bridge",
+        "Through the north road tunnel",
+        "Along the south coastal highway",
+        "Onto the harbor ferry"
       ],
       "half_set": "A"
     },
@@ -789,21 +789,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Standing face-to-face with the museum guide, Elena was told to take the door on the guide's left—which is directly to Elena's own right—and to ignore the locked courtyard gate directly behind her.",
-      "en_question": "From Elena's own perspective, which door should she take?",
-      "en_options": [
-        "The door to Elena's left",
-        "The door to Elena's right",
-        "The staircase straight ahead",
-        "The courtyard gate behind Elena"
-      ],
-      "zh_text": "埃琳娜与博物馆讲解员面对面站着，讲解员请她走“我左手边的那扇门”——也就是正对埃琳娜本人右手边的门——并忽略身后那扇上了锁的庭院铁门。",
-      "zh_question": "从埃琳娜自己的视角来看，她应该走哪一扇门？",
+      "zh_text": "小雯和博物馆讲解员面对面站着，讲解员指着自己左手边说“走我左边这扇门”，也就是正对着小雯自己右手边的门，身后的铁门锁着。",
+      "zh_question": "站在小雯自己的角度，她应该走哪扇门？",
       "zh_options": [
-        "埃琳娜自己左手边的门",
-        "埃琳娜自己右手边的门",
-        "正前方的木质旋转楼梯",
-        "她身后的庭院铁门通道"
+        "小雯自己左手边的门",
+        "小雯自己右手边的门",
+        "正前方的木质楼梯",
+        "她身后的院子铁门"
+      ],
+      "en_text": "Facing the museum guide head-on, Nora was told to take the door on the guide's left—directly to Nora's own right—and skip the locked garden gate behind her.",
+      "en_question": "From Nora's own perspective, which door should she take?",
+      "en_options": [
+        "The door on Nora's left",
+        "The door on Nora's right",
+        "The stairs straight ahead",
+        "The gate behind Nora"
       ],
       "half_set": "B"
     },
@@ -820,21 +820,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Visitors normally enter the botanical garden through the ornate stone arch on the south side, yet during the flower show this weekend entry is strictly restricted to the east greenhouse gate, while the south arch is exit-only.",
-      "en_question": "Where can visitors enter the botanical garden this weekend?",
-      "en_options": [
-        "The ornate south stone arch",
-        "The east glass greenhouse gate",
-        "The west river footbridge",
-        "Both south and east entrances"
-      ],
-      "zh_text": "游客平时习惯从南侧雕花石拱门进入植物园，但本周末花展期间，入园通道严格限定在东侧温室大门，南侧石拱门改为只出不进。",
-      "zh_question": "本周末游客可以从哪个入口进入植物园？",
+      "zh_text": "游客逛植物园平时都爱从南边大石门进。这周末办郁金香花展，园方规定只能从东边温室门检票入园，南边大石门改成只出不进了。",
+      "zh_question": "这周末游客应该从哪个门进植物园？",
       "zh_options": [
-        "南侧的雕花石拱门",
-        "东侧的温室大门处",
-        "西侧的跨河人行桥",
-        "南门与东门两个入口"
+        "南边的老石门",
+        "东边的温室大门",
+        "西边的跨河小桥",
+        "南门和东门都能进"
+      ],
+      "en_text": "Visitors normally enter the park through the south stone arch. During this weekend's flower show, entry is only at the east greenhouse gate, and the south arch is exit-only.",
+      "en_question": "Where can visitors enter the park this weekend?",
+      "en_options": [
+        "The south stone arch",
+        "The east greenhouse gate",
+        "The west river footbridge",
+        "Both south and east"
       ],
       "half_set": "A"
     },
@@ -851,21 +851,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Morning commuters habitually head straight to Platform 2 for the 8:15 express train, yet the station announcer just shifted the 8:15 express to Platform 7 due to a track signal fault and confirmed Platform 2 is completely empty.",
-      "en_question": "Which platform should commuters go to for the 8:15 express?",
-      "en_options": [
-        "Station Platform 2",
-        "Station Platform 7",
-        "Station Platform 4",
-        "Station Platform 2 express"
-      ],
-      "zh_text": "早高峰通勤乘客习惯径直前往二号站台搭乘八点十五分的快车，但车站广播刚通知因轨道信号突发故障，该趟快车已改至七号站台发车，并确认二号站台无车停靠。",
-      "zh_question": "乘客此刻应前往几号站台搭乘八点十五分的快车？",
+      "zh_text": "每天八点十五的城际快车固定在二号站台发车。刚才车站广播通知线路临时调整，今天这趟车改到七号站台检票，二号站台目前空着。",
+      "zh_question": "乘客今天要去几号站台坐这趟快车？",
       "zh_options": [
-        "车站二号站台",
-        "车站七号站台",
-        "车站四号站台",
-        "二号快车站台"
+        "平时固定的二号站台",
+        "临时改到的七号站台",
+        "中间的四号站台",
+        "停在二号站台的快车"
+      ],
+      "en_text": "Morning commuters always catch the 8:15 express train at Platform 2. Just now the station speaker moved today's 8:15 express to Platform 7 for a track switch, leaving Platform 2 empty.",
+      "en_question": "Which platform should riders go to for the 8:15 express?",
+      "en_options": [
+        "Regular Platform 2",
+        "Relocated Platform 7",
+        "Middle Platform 4",
+        "Platform 2 track"
       ],
       "half_set": "B"
     },
@@ -882,21 +882,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "Over a crackling phone call, the park ranger told the lost hiker standing on the south slope, 'Turn left at the forked pine tree,' and added that the paved east road is closed to all hikers through Sunday.",
-      "en_question": "Which direction does the ranger's instruction point toward?",
-      "en_options": [
-        "The hiker's own left facing uphill",
-        "The western side on a north-up map",
-        "The trail back to the parking lot",
-        "The paved road heading east"
-      ],
-      "zh_text": "在信号断续的通话里，护林员对正站在南坡上的徒步者叮嘱道：“走到分叉松树那儿往左拐”，并顺带提醒东侧那条柏油公路直到周日都禁止行人通行。",
-      "zh_question": "护林员这句“往左拐”指向的是哪个方向？",
+      "zh_text": "手机信号断断续续，景区保安在电话里对正站在南坡的小周喊：“过了大松树往左拐！”紧接着补了一句东边柏油路今天封道禁行。",
+      "zh_question": "保安这句“往左拐”指的是哪个方向？",
       "zh_options": [
-        "徒步者面朝山坡的左手边",
-        "上北下南地图上的正西侧",
-        "折返山脚停车场的原步道",
-        "通往东侧方向的柏油公路"
+        "面朝山坡时的左手边",
+        "上北下南地图的左侧",
+        "原路退回山脚停车场",
+        "往东边走的柏油公路"
+      ],
+      "en_text": "Over a crackling phone signal, the park ranger told the hiker standing on the south slope, 'Turn left at the big pine tree,' and added that the paved east road is closed.",
+      "en_question": "Which way does the ranger's 'turn left' point?",
+      "en_options": [
+        "The hiker's left facing uphill",
+        "The map's left heading west",
+        "Back down to the parking lot",
+        "Along the paved east road"
       ],
       "half_set": "A"
     },
@@ -913,21 +913,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "The new café's voicemail greeting says, 'You will find our entrance right on the corner beside the Bank Street clock tower,' where both the north and south corners host small storefronts, while the west alley is strictly a loading zone.",
-      "en_question": "Which spot beside the clock tower houses the café?",
-      "en_options": [
-        "The north corner beside the tower",
-        "The south corner beside the tower",
-        "The upper floor inside the tower",
-        "The west alley behind the tower"
-      ],
-      "zh_text": "新开咖啡馆的语音留言播报着“我们的门店入口就在银行街老钟楼紧邻的拐角处”，而钟楼的北拐角与南拐角都有小商铺门面，西侧巷道则是纯货运装卸区。",
-      "zh_question": "这家咖啡馆位于老钟楼旁的哪个位置？",
+      "zh_text": "朋友发定位说“新开的咖啡馆就在老钟楼旁边的拐角”。钟楼南拐角和北拐角正好各有一间小铺面，而钟楼西侧巷子全是仓库没商铺。",
+      "zh_question": "这家新开的咖啡馆在老钟楼哪个位置？",
       "zh_options": [
-        "紧邻老钟楼的北侧拐角",
-        "紧邻老钟楼的南侧拐角",
-        "老钟楼建筑内部的高层",
-        "老钟楼后方的西侧巷道"
+        "紧挨老钟楼的北拐角",
+        "紧挨老钟楼的南拐角",
+        "老钟楼建筑的顶层里",
+        "老钟楼西侧的小巷子"
+      ],
+      "en_text": "The new café's voicemail greeting says, 'Our front door sits right on the corner beside the old clock tower.' Both north and south corners have storefronts, while the west alley holds warehouses.",
+      "en_question": "Which spot beside the clock tower holds the café?",
+      "en_options": [
+        "The north corner storefront",
+        "The south corner storefront",
+        "The clock tower top floor",
+        "The west warehouse alley"
       ],
       "half_set": "B"
     },
@@ -944,21 +944,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "The trail map shows that the hidden waterfall can be reached equally well via the Cedar, Birch, or Pine loop—all three are open today—whereas the Quarry ridge path is completely washed out and closed by rangers.",
-      "en_question": "Which open trail leads to the hidden waterfall today?",
+      "zh_text": "公园导览图显示，走竹林小道、松树环线或湖边栈道今天都能同样顺畅地走到瀑布，唯独后山采石路被雨水冲坏拉线封了，走不了。",
+      "zh_question": "今天走哪条路可以顺利到达瀑布？",
+      "zh_options": [
+        "山里的竹林小道",
+        "山里的松树环线",
+        "山里的湖边栈道",
+        "后山的采石场路"
+      ],
+      "en_text": "The map shows the Cedar, Birch, and Pine trails are all open today and lead equally smoothly to the waterfall, whereas the Quarry path washed out and is closed.",
+      "en_question": "Which open trail leads to the waterfall today?",
       "en_options": [
         "The Cedar loop trail",
         "The Birch loop trail",
         "The Pine loop trail",
         "The Quarry ridge path"
-      ],
-      "zh_text": "景区最新徒步地图标注，雪松环线、白桦环线和青松环线今天全都正常开放，且均可同等顺畅地抵达秘境瀑布，而采石场山脊小路已被雨水冲毁封闭。",
-      "zh_question": "今天哪条开放路线可以通往秘境瀑布？",
-      "zh_options": [
-        "雪松环线徒步步道",
-        "白桦环线徒步步道",
-        "青松环线徒步步道",
-        "采石场山脊小路"
       ],
       "half_set": "A"
     },
@@ -975,21 +975,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "The lost dog's collar tracker pinged once inside the downtown triangle containing Library Square, Harbor Park, and Market Plaza, while animal control confirmed it never crossed the river into the Industrial District.",
-      "en_question": "Where in the downtown triangle is the lost dog most likely located?",
-      "en_options": [
-        "Around Library Square",
-        "Around Harbor Park",
-        "Around Market Plaza",
-        "In the Industrial District"
-      ],
-      "zh_text": "走失小狗的项圈定位器在市中心三角区发回了一次信号，覆盖范围同等包含图书馆广场、海港公园与集市广场，动物救助站则确认它从未过河进入工业区。",
-      "zh_question": "这只走失的小狗最可能位于哪个区域？",
+      "zh_text": "走丢小狗的项圈在市中心发回一次粗略定位，范围同样覆盖了图书馆广场、海滨公园和早市广场，救助站确认它没过河去城北工业区。",
+      "zh_question": "这只走丢的小狗现在可能在哪里？",
       "zh_options": [
-        "图书馆广场一带",
-        "海港公园一带",
-        "集市广场一带",
-        "工业园区一带"
+        "图书馆广场附近",
+        "海滨公园附近",
+        "早市广场附近",
+        "城北工业区附近"
+      ],
+      "en_text": "The lost dog's collar pinged inside a downtown circle covering Library Square, Harbor Park, and Market Plaza equally, while animal control confirmed it never crossed to the Industrial Zone.",
+      "en_question": "Where is the lost dog most likely located?",
+      "en_options": [
+        "Near Library Square",
+        "Near Harbor Park",
+        "Near Market Plaza",
+        "In the Industrial Zone"
       ],
       "half_set": "B"
     },
@@ -1006,21 +1006,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "When the laptop refused to power on, everyone blamed the aging battery, yet plugging the adapter into a wall tester revealed the wall outlet breaker had tripped while the battery itself still held an eighty percent charge.",
-      "en_question": "What actually caused the laptop not to receive power?",
-      "en_options": [
-        "A completely dead battery",
-        "A tripped wall circuit breaker",
-        "A corrupted system kernel",
-        "A damaged laptop screen"
-      ],
-      "zh_text": "笔记本电脑无法开机时大家第一反应都怪老化的电池，但把测试仪插进墙面插座后发现是墙壁回路断路器跳闸了，而电脑电池本身其实还剩百分之八十电量。",
-      "zh_question": "导致这台电脑无法通电的真正原因是什么？",
+      "zh_text": "笔记本电脑突然打不开，家人都以为是电池彻底报废了。拿电笔一测才发现是墙上插座跳闸没电，电脑电池其实还剩八成电，屏幕也好着。",
+      "zh_question": "导致电脑充不上电开不了机的真正原因是什么？",
       "zh_options": [
-        "老化耗尽的电脑电池",
-        "跳闸的墙壁电路开关",
-        "损坏的操作系统内核",
-        "受损的笔记本显示屏"
+        "老化报废的电脑电池",
+        "跳闸没电的墙上插座",
+        "卡死崩溃的系统软件",
+        "摔坏碎裂的电脑屏幕"
+      ],
+      "en_text": "When the family laptop would not power up, everyone blamed the old battery. A plug tester revealed the wall outlet breaker had tripped, while the battery still held eighty percent charge.",
+      "en_question": "What actually prevented the laptop from getting power?",
+      "en_options": [
+        "An aging dead battery",
+        "The tripped wall outlet",
+        "A frozen system update",
+        "A cracked laptop screen"
       ],
       "half_set": "A"
     },
@@ -1037,21 +1037,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Engineers initially suspected the database query slowed down because of a missing index, yet the profiler proved the index was functioning normally and the entire delay came from a throttled network firewall, not disk failure.",
-      "en_question": "What actually caused the database slowdown?",
-      "en_options": [
-        "A missing database index",
-        "A throttled network firewall",
-        "An expired SSL certificate",
-        "A failing physical hard disk"
-      ],
-      "zh_text": "工程师起初怀疑数据库查询变慢是漏建了索引，但性能剖析器证实索引运转完全正常，全部延迟均来自限速的网络防火墙，且硬盘没有任何物理故障。",
-      "zh_question": "实际造成这次数据库查询变慢的瓶颈是什么？",
+      "zh_text": "家里空调吹不出冷风，大伙第一反应都是缺氟利昂了。维修师傅上门一查，制冷剂是满的，只是室外机散热片被柳絮堵死了，电路板没坏。",
+      "zh_question": "空调不制冷的真正毛病出在哪里？",
       "zh_options": [
-        "缺失的数据表索引",
-        "限速的网络防火墙",
-        "过期的安全加密证书",
-        "受损的物理硬盘驱动"
+        "制冷剂漏光缺氟",
+        "室外机被柳絮堵死",
+        "遥控器没电失灵",
+        "空调主板烧毁损坏"
+      ],
+      "en_text": "When the home AC stopped cooling, everyone assumed it was low on coolant. The repairman found the coolant full and the outdoor coils packed with leaves, with the circuit board intact.",
+      "en_question": "What actually caused the home AC to stop cooling?",
+      "en_options": [
+        "Low cooling refrigerant gas",
+        "Clogged outdoor fan coils",
+        "Dead remote control batteries",
+        "A burned-out circuit board"
       ],
       "half_set": "B"
     },
@@ -1068,21 +1068,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "The greenhouse tomatoes wilted overnight, and visitors assumed they lacked water, yet soil sensors logged saturated mud and showed the heater thermostat had jammed at forty degrees Celsius without any pest infestation.",
-      "en_question": "What actually caused the greenhouse tomatoes to wilt?",
-      "en_options": [
-        "Severe lack of watering",
-        "Jamming of the heater thermostat",
-        "Overnight freezing frost damage",
-        "A greenhouse pest outbreak"
-      ],
-      "zh_text": "温室里的番茄一夜之间蔫了，来访者都以为是缺水干旱，但土壤传感器显示泥土早已透湿，真正原因是暖气温控器卡死在了四十摄氏度，且并无任何虫害。",
-      "zh_question": "温室番茄枯萎的真实原因是什么？",
+      "zh_text": "阳台上的番茄苗一夜之间全蔫了，邻居都猜是忘了浇水旱着了。一摸花盆里的土湿漉漉的，原来是暖风机温控卡死在四十度烤蔫的，也没虫子。",
+      "zh_question": "番茄苗一夜蔫掉的真实原因是什么？",
       "zh_options": [
-        "严重缺水与忘记浇灌",
-        "暖气温控器卡死过热",
-        "夜间的低温霜冻冻伤",
-        "温室突发的害虫侵袭"
+        "好几天忘了浇水干旱",
+        "暖风机失控高温烤蔫",
+        "夜里开窗冻伤受寒",
+        "花盆里长了害虫啃咬"
+      ],
+      "en_text": "The sunroom tomato plants wilted overnight, and visitors guessed they needed water. The soil was soaked—a stuck heater baked the room at forty degrees, with zero pests.",
+      "en_question": "What actually caused the tomato plants to wilt?",
+      "en_options": [
+        "Dry soil and drought",
+        "A stuck hot heater",
+        "Sudden overnight frost damage",
+        "A garden pest outbreak"
       ],
       "half_set": "A"
     },
@@ -1099,21 +1099,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Most users blame poor Wi-Fi range for video call freezes, yet diagnostics on Nora's desk showed full gigabit Ethernet speed and pinned the freeze solely on a runaway background backup script hogging ninety-nine percent of the CPU.",
-      "en_question": "What actually caused Nora's video call to freeze?",
-      "en_options": [
-        "Weak office Wi-Fi signal",
-        "A runaway background backup script",
-        "A loose webcam data cable",
-        "A regional internet outage"
-      ],
-      "zh_text": "大多数人遇到视频会议卡顿都会归咎于无线网络太弱，但诊断记录显示诺拉插着满速千兆网线，卡顿完全是由一个失控的后台备份脚本占满百分之九十九处理器所致。",
-      "zh_question": "真正导致诺拉视频会议卡顿的原因是什么？",
+      "zh_text": "视频通话一卡一卡的，多数人都会怪家里无线网太差。可小郭电脑插着满速网线，卡顿全是因为后台正在自动备份相册把电脑占满了，没断网。",
+      "zh_question": "导致小郭视频通话卡顿的真正原因是什么？",
       "zh_options": [
-        "偏弱的办公无线网络",
-        "失控的后台备份脚本",
-        "松动的摄像头连接线",
-        "区域性的运营商断网"
+        "信号太弱的无线网络",
+        "后台自动备份占满电脑",
+        "松动接触不良的摄像头",
+        "小区宽带突然断网"
+      ],
+      "en_text": "Most people blame weak Wi-Fi when video calls freeze. Yet Sara was plugged into fast wired internet, and the freeze came solely from a photo backup maxing out her laptop, not an outage.",
+      "en_question": "What actually caused Sara's video call to freeze?",
+      "en_options": [
+        "Weak home Wi-Fi signal",
+        "A heavy photo backup",
+        "A loose webcam plug",
+        "A local internet outage"
       ],
       "half_set": "B"
     },
@@ -1130,21 +1130,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "The monitor went blank while the tower kept humming; without a spare cable, a faulty HDMI cord and a crashed driver are equally likely, whereas the green power LED confirms power is on.",
-      "en_question": "What caused the lab monitor to go blank?",
-      "en_options": [
-        "A faulty HDMI display cord",
-        "A crashed graphics card driver",
-        "A tripped desk power strip",
-        "A dead monitor power supply"
-      ],
-      "zh_text": "实验室显示器突然黑屏而主机风扇仍在运转；手头无备用线可测，视频线故障与显卡驱动崩溃概率相当，而电源绿灯常亮说明供电正常。",
-      "zh_question": "导致这台显示器突然黑屏的故障原因是什么？",
+      "zh_text": "客厅电视机突然黑屏没画面，但机顶盒声音还正常响着。手头没有备用线可换，视频线松了和屏幕背光坏了机会各占一半，电源灯亮着没断电。",
+      "zh_question": "电视突然黑屏最可能是哪里出了问题？",
       "zh_options": [
-        "故障的高清视频连接线",
-        "崩溃的主机显卡驱动",
-        "跳闸的桌面电源插线板",
-        "失灵的显示器供电模块"
+        "背后的视频连接线松了",
+        "电视机的屏幕背光坏了",
+        "电视遥控器按键卡住了",
+        "墙面电源插排彻底断电"
+      ],
+      "en_text": "The living-room TV went black while sound kept playing normally. With no spare cord, a loose video cable and a dead backlight are equally likely, while the power light stays green.",
+      "en_question": "What caused the living-room TV screen to go black?",
+      "en_options": [
+        "A loose video cable",
+        "A dead screen backlight",
+        "A stuck remote button",
+        "Loss of wall power"
       ],
       "half_set": "A"
     },
@@ -1161,21 +1161,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "The smart thermostat ignored the phone app today; a cloud server outage and an expired app token both match the error code, while the local wall screen works fine, proving the hardware is intact.",
-      "en_question": "Why did the phone app fail to control the thermostat?",
-      "en_options": [
-        "A temporary cloud server outage",
-        "An expired phone app token",
-        "A broken wall display panel",
-        "A dead wall thermostat unit"
-      ],
-      "zh_text": "智能温控器今早完全不响应手机应用；报错代码既符合云端服务器中断，也符合手机登录令牌过期，而本机屏幕操作顺畅，证明硬件完好。",
-      "zh_question": "手机应用无法控制温控器的原因是什么？",
+      "zh_text": "家里扫地机器人今早用手机怎么点都不动。厂家服务器临时卡顿和手机端账号掉线都会报这个错，不过按机身上的实体键能正常清扫，机器没坏。",
+      "zh_question": "手机远程启动不了扫地机器人的原因是什么？",
       "zh_options": [
-        "厂商云端服务器临时中断",
-        "手机应用登录令牌过期",
-        "墙面温控器的显示屏破损",
-        "墙面温控器的本机硬件损坏"
+        "厂家云端服务临时卡顿",
+        "手机应用账号意外掉线",
+        "机器人滚刷被头发缠死",
+        "扫地机器人机身硬件坏了"
+      ],
+      "en_text": "Our robot vacuum ignored the phone app all morning long. A temporary server hiccup and a signed-out phone app both show the same alert, while the physical start button still works fine.",
+      "en_question": "Why did the phone app fail to start the vacuum?",
+      "en_options": [
+        "A temporary server hiccup",
+        "A signed-out phone app",
+        "A jammed roller brush",
+        "Dead vacuum unit hardware"
       ],
       "half_set": "B"
     },
@@ -1192,21 +1192,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "The automated build pipeline failed at the exact same generic step; logs narrow the culprit equally to a flaky unit test, a rate-limited package mirror, or a container memory cap, while syntax checks already passed with zero errors.",
-      "en_question": "Which issue broke the automated build pipeline?",
-      "en_options": [
-        "An intermittent flaky unit test",
-        "A rate-limited package mirror",
-        "Hitting the container memory cap",
-        "A basic code syntax error"
-      ],
-      "zh_text": "自动化构建流水线在同一通用步骤报错中断；日志将原因同等缩小至不稳定单元测试、依赖镜像限流或容器内存上限三者之一，而代码语法检查早已零报错通过。",
-      "zh_question": "是什么问题导致了这次构建流水线中断？",
+      "zh_text": "早上醒来发现手机充了一夜电却一格没涨。充电线老化、充电头坏了和插排接触不良表现一模一样，但手机插电脑能正常开机，肯定不是主板报废。",
+      "zh_question": "导致手机一夜充不进电的故障出在哪里？",
       "zh_options": [
-        "偶发失败的单元测试",
-        "触发限流的依赖镜像",
-        "触及上限的容器内存",
-        "基础的代码语法错误"
+        "用久老化的充电数据线",
+        "坏掉无输出的电源插头",
+        "松动接触不良的插线板",
+        "彻底烧毁报废的手机主板"
+      ],
+      "en_text": "My phone stayed plugged into the wall overnight yet gained zero battery. A worn cable, a bad charger brick, and a loose power strip act alike, while laptop charging works fine.",
+      "en_question": "What caused the phone not to charge overnight?",
+      "en_options": [
+        "A worn charging cable",
+        "A faulty charger brick",
+        "A loose power strip",
+        "A broken phone board"
       ],
       "half_set": "A"
     },
@@ -1223,21 +1223,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "Three identical water samples from the creek showed a faint cloudy tint; field notes indicate it is equally consistent with suspended clay silt, harmless algae bloom, or micro-air bubbles, whereas oil contamination tested strictly negative.",
-      "en_question": "What caused the faint cloudy tint in the creek water samples?",
-      "en_options": [
-        "Suspended upstream clay silt",
-        "A seasonal river algae bloom",
-        "Microscopic rapids air bubbles",
-        "Surface oil slick contamination"
-      ],
-      "zh_text": "溪流采集的三份水样都呈轻微浑浊；野外记录表明这与上游悬浮黏土颗粒、无害藻类繁殖或激流微气泡三种原因完全吻合，而油污试剂检测结果明确为阴性。",
-      "zh_question": "造成溪流水样轻微浑浊的原因是什么？",
+      "zh_text": "刚接出来的三杯溪水看着有点发浑。上游冲下的细泥沙、水里的普通绿藻或者急流卷进的小气泡都会这样，试纸测过里面绝对没有油污。",
+      "zh_question": "造成这几杯溪水发浑的原因是什么？",
       "zh_options": [
-        "上游悬浮的黏土颗粒",
-        "季节性的河道藻类",
-        "激流卷入的微小气泡",
-        "水面的油污物质污染"
+        "上游冲来的细泥沙",
+        "水里生长的普通绿藻",
+        "急流卷进的小气泡",
+        "水面漂浮的机油油污"
+      ],
+      "en_text": "Three clear cups of creek water looked faintly cloudy in the sunlight. Fine clay silt, harmless green algae, and rapids air bubbles all look alike, whereas an oil test strip came back clean.",
+      "en_question": "What caused the creek water to look faintly cloudy?",
+      "en_options": [
+        "Fine upstream clay silt",
+        "Harmless seasonal algae",
+        "Tiny rapids air bubbles",
+        "Surface motor oil slick"
       ],
       "half_set": "B"
     },
@@ -1254,21 +1254,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Seeing a bright fifty-percent-off banner hanging across the store window, winter shoppers assumed wool coats were discounted, yet the fine print applied the discount strictly to summer sandals and explicitly excluded all coats and boots.",
-      "en_question": "Which items are actually fifty percent off in this store?",
-      "en_options": [
-        "Winter wool coats",
-        "Summer beach sandals",
-        "Leather winter boots",
-        "All coats and boots"
-      ],
-      "zh_text": "看到店铺橱窗正中挂着醒目的“全场五折”横幅，顾客都以为羊毛冬大衣打折，但底部细则明确规定该折扣仅适用于夏季凉鞋，并且把所有大衣和靴子全部排除在外。",
-      "zh_question": "这家店铺实际享受五折优惠的是哪类商品？",
+      "zh_text": "看到服装店橱窗挂着醒目的“五折特惠”牌子，路人都以为冬大衣打折。进店看小字才明白，五折只限清仓夏凉鞋，所有大衣和靴子都不打折。",
+      "zh_question": "这家店里真正打五折的是哪类商品？",
       "zh_options": [
         "橱窗里的冬季大衣",
-        "货架上的夏季凉鞋",
-        "冬季的真皮长筒靴",
-        "店内的大衣与长靴"
+        "清仓特卖的夏凉鞋",
+        "货架上的真皮长靴",
+        "店里的大衣和靴子"
+      ],
+      "en_text": "Seeing a bright half-off sign in the store window, passing shoppers assumed winter coats were on sale. The fine print applies only to summer sandals and keeps coats and boots full price.",
+      "en_question": "Which items are actually half off in this shop?",
+      "en_options": [
+        "Window winter wool coats",
+        "Clearance summer beach sandals",
+        "Leather winter tall boots",
+        "All coats and boots"
       ],
       "half_set": "A"
     },
@@ -1285,21 +1285,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Most renters expect the landlord to keep the security deposit for minor scuffs, yet after the walkthrough the landlord refunded the entire deposit in full and charged only a separate twelve-dollar key-fob replacement fee.",
+      "zh_text": "租客退房时最担心房东拿墙上小划痕扣押金。结果查完房，房东爽快地把全部押金一分不少退了回来，只另收了二十块补办门禁卡的成本费。",
+      "zh_question": "这笔租房押金最后是怎么处理的？",
+      "zh_options": [
+        "因墙面划痕扣了一部分",
+        "一分未扣全额退还租客",
+        "留着抵扣下个月的房租",
+        "被房东全额没收不退还"
+      ],
+      "en_text": "Most renters expect landlords to deduct deposit money for tiny wall scuffs. After inspection, the landlord refunded the full deposit without a cent cut and charged just ten dollars for a fob.",
       "en_question": "What happened to the renter's security deposit?",
       "en_options": [
-        "Partially kept for wall scuffs",
+        "Partly kept for scuffs",
         "Refunded completely in full",
-        "Applied to next month's rent",
-        "Forfeited in full by landlord"
-      ],
-      "zh_text": "多数租客以为房东会以墙面轻微刮痕为由扣押金，但退房查验后房东将全部押金一分不少地退还，仅另行收取了十二美元的门禁卡补办费。",
-      "zh_question": "这笔租房押金最终是如何处理的？",
-      "zh_options": [
-        "因墙面刮痕被扣部分",
-        "分文未扣全额退还",
-        "直接抵扣下个月房租",
-        "被房东全额没收留用"
+        "Applied toward next rent",
+        "Kept by the landlord"
       ],
       "half_set": "B"
     },
@@ -1316,21 +1316,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Because the airline ticket was listed as the cheapest basic economy fare, passengers assumed carry-on bags cost extra, yet this specific regional carrier includes one free cabin roller bag and charges only for priority seat selection.",
-      "en_question": "What does this basic regional airline ticket include for free?",
-      "en_options": [
-        "Paid carry-on bag only",
-        "One free cabin roller bag",
-        "Free priority seat selection",
-        "Two free checked suitcases"
-      ],
-      "zh_text": "因为买的是票价最低的基础经济舱机票，乘客们都以为登机箱必须另交托运费，但这家区域航司的该票种免费包含一件客舱拉杆箱，只对前排优先选座单独收费。",
-      "zh_question": "这张区域航司的基础票种免费包含哪项权益？",
+      "zh_text": "因为买的是最便宜的特价经济舱，乘客都以为拉杆箱得另外花钱托运。其实这家航司该票种免费送一件登机拉杆箱，只对前排选座单独收费。",
+      "zh_question": "这张特价机票免费包含哪项服务？",
       "zh_options": [
-        "付费托运的单件行李",
-        "一件免费客舱拉杆箱",
+        "必须花钱的托运行李",
+        "一件免费的登机拉杆箱",
         "免费的前排优先选座",
         "两件免费的托运大箱"
+      ],
+      "en_text": "Because they bought the cheapest basic economy fare, flyers assumed carry-on bags cost extra. In fact, this carrier includes one free cabin roller bag and charges only for front-row seat picks.",
+      "en_question": "What comes free with this basic airline ticket?",
+      "en_options": [
+        "Paid checked luggage only",
+        "One free cabin roller",
+        "Free front-row seat choice",
+        "Two free checked suitcases"
       ],
       "half_set": "A"
     },
@@ -1347,21 +1347,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Analysts predicted the coffee chain's revenue jumped because it raised drink prices, yet the audited ledger proved drink prices stayed frozen all year and the entire gain came from selling bagged beans to supermarkets.",
-      "en_question": "What actually drove the coffee chain's revenue growth?",
+      "zh_text": "外界都猜这家连锁咖啡馆今年赚大钱是因为每杯涨价了。年底账本公布后才看清，门店现磨饮品一分没涨，多赚的钱全靠往超市批发货架咖啡豆。",
+      "zh_question": "这家咖啡馆今年利润大涨主要靠什么？",
+      "zh_options": [
+        "给门店现磨咖啡涨价",
+        "往超市批发袋装咖啡豆",
+        "在海外新开几十家分店",
+        "削减店员的日常工资"
+      ],
+      "en_text": "People guessed the coffee chain's profits jumped because it raised cup prices. Yet the yearly report showed café drink prices stayed flat, and all extra profit came from supermarket bean bags.",
+      "en_question": "What actually drove the coffee chain's profit jump?",
       "en_options": [
         "Higher café drink prices",
         "Supermarket bagged bean sales",
-        "New overseas flagship stores",
-        "Lower barista payroll costs"
-      ],
-      "zh_text": "分析师猜测这家连锁咖啡馆营收大涨是因饮品涨价，但经审计的账目证实全年门店饮品价格一分未涨，全部增长都来自向超市批发袋装咖啡豆。",
-      "zh_question": "实际拉动这家咖啡连锁营收增长的来源是什么？",
-      "zh_options": [
-        "提高门店现制饮品价",
-        "超市袋装咖啡豆批发",
-        "海外新开的旗舰门店",
-        "削减咖啡师人力开支"
+        "Opening overseas branch stores",
+        "Cutting staff hourly wages"
       ],
       "half_set": "B"
     },
@@ -1378,21 +1378,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "The neighborhood gym's spring flyer promises, 'Zero enrollment fee for friends of current members who register in May,' while the bottom line notes that walk-in visitors without any member referral must pay the standard sign-up fee.",
-      "en_question": "Who must register in May to unlock the zero enrollment fee?",
-      "en_options": [
-        "The referred friend joining in May",
-        "The current member enrolled in May",
-        "A fitness coach hired in May",
-        "Any walk-in visitor off the street"
-      ],
-      "zh_text": "社区健身房的春季传单印着“五月报名注册的现有会员的朋友免入会费”，底行小字则写明，没有老会员推荐的普通散客均需缴纳标准入会费。",
-      "zh_question": "免入会费优惠要求的“五月报名注册”指的是谁？",
+      "zh_text": "李姨说她刚办了张小区健身年卡，刷卡花了八百多块。附近两家连锁健身房的年卡正好都是八百多，李姨平时路过一样多，但她绝不去游泳馆。",
+      "zh_question": "李姨这张健身年卡是在哪家办的？",
       "zh_options": [
-        "在五月新报名的受邀朋友",
-        "在五月入会的现有老会员",
-        "在五月新入职的健身教练",
-        "径直上门报名的普通散客"
+        "东街的悦动健身房",
+        "西街的乐活健身房",
+        "市中心的瑜伽私教馆",
+        "小区对面的室内游泳馆"
+      ],
+      "en_text": "Aunt Linda mentioned she bought a yearly gym pass for two hundred dollars. Two neighborhood fitness clubs charge that exact rate equally close by, while she never uses the swim club.",
+      "en_question": "Which place did Aunt Linda buy her yearly pass from?",
+      "en_options": [
+        "Eastside Fitness Club",
+        "Westside Fitness Club",
+        "Downtown Yoga Studio",
+        "The Indoor Swim Club"
       ],
       "half_set": "A"
     },
@@ -1409,21 +1409,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "The electronics store's weekend banner advertises, 'Free extended warranty on refurbished laptops and tablets,' while the receipt footnote states that clearance charging cables and phone cases are sold strictly as-is with no warranty coverage.",
-      "en_question": "Which devices qualify for the free extended warranty?",
-      "en_options": [
-        "Refurbished laptops and refurbished tablets",
-        "Refurbished laptops and brand-new tablets",
-        "Brand-new desktop monitors on display",
-        "Clearance charging cables and phone cases"
-      ],
-      "zh_text": "数码商城的周末横幅写着“翻新笔记本电脑和平板电脑免费赠送延保”，而小票脚注注明，清仓充电线和手机壳均按现状售出，不提供任何质保服务。",
-      "zh_question": "按横幅的字面表述，哪些商品享有免费延保？",
+      "zh_text": "老周翻出去年买电饭煲的电子收据，只记得是在常用的网购大平台买的。他平时在两大平台下单次数差不多，唯独从来不在直播间买大家电。",
+      "zh_question": "老周这个电饭煲是在哪个渠道买的？",
       "zh_options": [
-        "翻新笔记本和翻新平板两者",
-        "翻新笔记本和全新平板电脑",
-        "门店展示的全新台式显示器",
-        "清仓充电线和手机保护壳"
+        "常逛的综合电商甲平台",
+        "常逛的综合电商乙平台",
+        "小区门口的二手杂货铺",
+        "手机里的带货直播间"
+      ],
+      "en_text": "David found last year's rice-cooker warranty receipt but forgot which store he used. He splits online appliance orders evenly between two major retail sites and never buys from mobile auction apps.",
+      "en_question": "Where did David order the rice cooker last year?",
+      "en_options": [
+        "Major online retailer A",
+        "Major online retailer B",
+        "A neighborhood thrift store",
+        "A mobile auction app"
       ],
       "half_set": "B"
     },
@@ -1440,21 +1440,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "The mystery gift voucher from the loyalty raffle awards one item of equal value: a ceramic pour-over kettle, a wool travel blanket, or a pair of noise-isolating earbuds, while cash redemption is explicitly prohibited.",
-      "en_question": "What prize will the voucher redeem?",
-      "en_options": [
-        "The ceramic pour-over kettle",
-        "The wool travel blanket",
-        "The noise-isolating earbuds",
-        "A direct cash payout"
-      ],
-      "zh_text": "会员周年抽奖送出的盲盒礼券可等值兑换陶瓷手冲壶、羊毛旅行毯或隔音耳机三者中的一件，同时券面明文规定严禁以任何方式折现领取现金。",
-      "zh_question": "这张盲盒礼券最终将兑换出哪件奖品？",
+      "zh_text": "超市周年庆抽中的盲盒礼券，到店可随机换手冲咖啡壶、羊毛午睡毯或蓝牙耳机里的其中一件，券面写得清清楚楚不能折换成现金。",
+      "zh_question": "这张盲盒礼券最终会换出什么？",
       "zh_options": [
         "陶瓷手冲咖啡壶",
-        "羊毛便携旅行毯",
-        "降噪隔音耳机",
+        "便携羊毛午睡毯",
+        "无线蓝牙耳机",
         "等值直接现金"
+      ],
+      "en_text": "The store raffle mystery voucher redeems randomly for one of three equal gifts: a coffee kettle, a wool blanket, or wireless earbuds, and the printed card states it cannot become cash.",
+      "en_question": "What will the mystery voucher redeem for?",
+      "en_options": [
+        "A pour-over coffee kettle",
+        "A soft wool blanket",
+        "A pair of wireless earbuds",
+        "A direct cash payout"
       ],
       "half_set": "A"
     },
@@ -1471,21 +1471,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.5849625,
-      "en_text": "A neighborhood bookstore noticed a sudden spike in afternoon foot traffic; the owner noted it could equally stem from the rainy weather, the newly opened bakery next door, or a viral social post, as they ran zero paid ads.",
-      "en_question": "What caused the bookstore's sudden afternoon foot-traffic spike?",
-      "en_options": [
-        "Passersby escaping the rain",
-        "Spillover from the new bakery",
-        "Visitors from a viral post",
-        "A paid media ad campaign"
-      ],
-      "zh_text": "社区书店发现下午客流量突然激增；店主认为这同样可能源于窗外突降大雨、隔壁新开的面包店带流或一条走红的社交帖，因为书店从未投放过任何付费广告。",
-      "zh_question": "造成这家书店下午客流突然激增的原因是什么？",
+      "zh_text": "街角小书店下午客人突然多了一倍。外头下大雨进来避雨、隔壁新面包店带客流或者网上帖子火了都有可能，店里压根没花钱打过广告。",
+      "zh_question": "造成这家书店下午客流大涨的原因是什么？",
       "zh_options": [
-        "进店避雨的过往路人",
-        "隔壁新面包店的客流",
-        "走红社交帖引来读者",
-        "投放的付费媒体广告"
+        "外面下雨进来避雨",
+        "隔壁新面包店带客流",
+        "网上走红的推荐帖",
+        "花钱投放的付费广告"
+      ],
+      "en_text": "The corner bookshop saw afternoon visitors double suddenly. Rainy weather, spillover from the new bakery next door, or a viral post are equally likely, since they ran zero ads.",
+      "en_question": "What caused the bookshop's sudden afternoon crowd?",
+      "en_options": [
+        "Walk-ins escaping the rain",
+        "Spillover from the new bakery",
+        "Readers from a viral post",
+        "A paid media ad campaign"
       ],
       "half_set": "B"
     }
@@ -1504,21 +1504,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 0.0,
-      "en_text": "Usually the library closes at 9 PM on Fridays, but tonight a sign on the door states it closes at 6 PM for floor waxing and will not remain open overnight.",
+      "zh_text": "社区图书馆周五平时都是晚上九点关门。今晚门口贴了告示，说要给地板打蜡改为傍晚六点闭馆，绝不会通宵开放。",
+      "zh_question": "图书馆今晚几点关门？",
+      "zh_options": [
+        "周五晚上九点关门",
+        "周五傍晚六点关门",
+        "周五中午十二点关门",
+        "周五通宵全夜开放"
+      ],
+      "en_text": "The library normally stays open until 9 PM on Fridays. Tonight a door sign says it closes at 6 PM for floor waxing and will not stay open overnight.",
       "en_question": "When does the library close tonight?",
       "en_options": [
         "At 9 PM on Friday",
         "At 6 PM on Friday",
         "At noon on Friday",
         "Open all night Friday"
-      ],
-      "zh_text": "图书馆周五平时都是晚上九点闭馆，但今晚门口贴出告示称因地板打蜡改为傍晚六点闭馆，且绝不会通宵开放。",
-      "zh_question": "图书馆今晚几点闭馆？",
-      "zh_options": [
-        "周五晚上九点闭馆",
-        "周五傍晚六点闭馆",
-        "周五中午十二点闭馆",
-        "周五通宵全夜开放"
       ]
     },
     {
@@ -1534,21 +1534,21 @@ window.EXP6A_DATA = {
       ],
       "excluded_idx": 3,
       "target_H_bits": 1.0,
-      "en_text": "A colleague left a message saying 'The blue notebook is on the desk in either Room 201 or Room 202,' and confirmed that Room 205 is locked and empty.",
-      "en_question": "Where is the blue notebook?",
+      "zh_text": "同事留言说：“蓝色的笔记本就放在 201 室或者 202 室的桌子上。”他同时确认 205 室锁着门，里面空无一物。",
+      "zh_question": "这本蓝色笔记本现在在哪里？",
+      "zh_options": [
+        "201 室的桌子上",
+        "202 室的桌子上",
+        "走廊的衣帽架上",
+        "205 室的桌子上"
+      ],
+      "en_text": "A coworker left a note: 'The blue notebook is on the desk in either Room 201 or Room 202.' She confirmed Room 205 is locked and empty.",
+      "en_question": "Where is the blue notebook right now?",
       "en_options": [
         "On the desk in Room 201",
         "On the desk in Room 202",
-        "In the hallway coat rack",
+        "On the hallway coat rack",
         "On the desk in Room 205"
-      ],
-      "zh_text": "同事留言说：“蓝色笔记本就在 201 室或 202 室的书桌上”，并确认 205 室早已上锁且空无一物。",
-      "zh_question": "这本蓝色笔记本在哪里？",
-      "zh_options": [
-        "在 201 室的书桌上",
-        "在 202 室的书桌上",
-        "在走廊的衣帽架上",
-        "在 205 室的书桌上"
       ]
     }
   ],
@@ -1893,19 +1893,31 @@ window.EXP6A_DATA = {
       "is_word": true
     },
     {
+      "item": "端倪",
+      "is_word": true
+    },
+    {
+      "item": "匮乏",
+      "is_word": true
+    },
+    {
+      "item": "妥协",
+      "is_word": true
+    },
+    {
+      "item": "庇护",
+      "is_word": true
+    },
+    {
+      "item": "斡旋",
+      "is_word": true
+    },
+    {
       "item": "掣肘",
       "is_word": true
     },
     {
       "item": "蹊跷",
-      "is_word": true
-    },
-    {
-      "item": "氤氲",
-      "is_word": true
-    },
-    {
-      "item": "斡旋",
       "is_word": true
     },
     {
@@ -1917,10 +1929,6 @@ window.EXP6A_DATA = {
       "is_word": true
     },
     {
-      "item": "端倪",
-      "is_word": true
-    },
-    {
       "item": "羁绊",
       "is_word": true
     },
@@ -1929,11 +1937,15 @@ window.EXP6A_DATA = {
       "is_word": true
     },
     {
+      "item": "晦涩",
+      "is_word": true
+    },
+    {
       "item": "蹉跎",
       "is_word": true
     },
     {
-      "item": "晦涩",
+      "item": "迥异",
       "is_word": true
     },
     {
@@ -1945,11 +1957,7 @@ window.EXP6A_DATA = {
       "is_word": true
     },
     {
-      "item": "迥异",
-      "is_word": true
-    },
-    {
-      "item": "旖旎",
+      "item": "氤氲",
       "is_word": true
     },
     {
@@ -1957,19 +1965,19 @@ window.EXP6A_DATA = {
       "is_word": true
     },
     {
-      "item": "忖度",
-      "is_word": true
-    },
-    {
-      "item": "匮乏",
-      "is_word": true
-    },
-    {
       "item": "斟涉",
       "is_word": false
     },
     {
-      "item": "迁肘",
+      "item": "庇徙",
+      "is_word": false
+    },
+    {
+      "item": "端匮",
+      "is_word": false
+    },
+    {
+      "item": "妥旋",
       "is_word": false
     },
     {
@@ -1977,15 +1985,11 @@ window.EXP6A_DATA = {
       "is_word": false
     },
     {
-      "item": "毗旋",
+      "item": "毗肘",
       "is_word": false
     },
     {
-      "item": "端羁",
-      "is_word": false
-    },
-    {
-      "item": "拮跎",
+      "item": "拮羁",
       "is_word": false
     },
     {
@@ -1998,10 +2002,6 @@ window.EXP6A_DATA = {
     },
     {
       "item": "氤铄",
-      "is_word": false
-    },
-    {
-      "item": "忖匮",
       "is_word": false
     }
   ],
