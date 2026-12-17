@@ -704,7 +704,7 @@
       const randList = url.listParam !== null ? url.listParam : Math.floor(Math.random() * 4);
       appEl.innerHTML = `<div class="jspsych-content"><div class="exp-card">
         <div class="exp-header">
-          <span><strong>Experiment 6A</strong> · Release v2 (Researcher / Debug Mode)</span>
+          <span><strong>Experiment 6A</strong> · Release v3.2 (Researcher / Debug Mode)</span>
           <span class="badge">${CFG.DATAPIPE_EXPERIMENT_ID ? "DataPipe Active" : "Offline / Local Mode"}</span>
         </div>
         <h2 style="margin-top:0;">实验 6A 调试控制台 / Researcher Launcher</h2>
@@ -757,59 +757,81 @@
       return;
     }
 
-    // Clean Participant Welcome Screen (NO List or Demo controls exposed!)
-    const langSelectorHtml = url.langParam
-      ? `<input type="hidden" id="cfg-lang" value="${url.langParam}" />`
-      : `<div class="form-field">
-           <label for="cfg-lang">请选择实验语言 / Select Language</label>
-           <select id="cfg-lang">
-             <option value="zh" ${initLang === "zh" ? "selected" : ""}>简体中文</option>
-             <option value="en" ${initLang === "en" ? "selected" : ""}>English</option>
-           </select>
-         </div>`;
+    // Clean Participant Welcome Screen (v3.2: warm, balanced 3-tile layout, silent auto-ID, live ZH/EN switch)
+    let currentLang = initLang;
 
-    const pidFieldHtml = url.pidParam
-      ? `<input type="hidden" id="cfg-pid" value="${autoPid}" />`
-      : `<div class="form-field">
-           <label for="cfg-pid">${isZhInit ? "匿名编号（已自动生成，可直接保留）" : "Anonymous Participant ID (auto-assigned)"}</label>
-           <input id="cfg-pid" type="text" value="${autoPid}" />
-         </div>`;
+    function renderWelcome() {
+      const isZh = currentLang === "zh";
+      const narrowMsg = narrowScreen
+        ? `<div class="status-box status-warn">
+            ${isZh
+              ? `提示：当前屏幕宽度较窄（${window.innerWidth}px）。本体验包含 4×4 蓝点记忆格与筹码互动，建议使用电脑或横屏平板以获得最佳效果。`
+              : `Note: Your screen is narrow (${window.innerWidth}px). For the best experience with the 4×4 grid and chip controls, we recommend a desktop, laptop, or landscape tablet.`}
+           </div>`
+        : "";
 
-    appEl.innerHTML = `<div class="jspsych-content"><div class="exp-card">
-      <div class="exp-header">
-        <span>${isZhInit ? "语言认知行为研究" : "Language &amp; Cognition Study"}</span>
-        <span class="badge">~25 min</span>
-      </div>
-      <h2 style="margin-top:0;">${isZhInit ? "欢迎参加语言理解与工作记忆线上实验" : "Welcome to the Online Language Comprehension Study"}</h2>
-      <p style="color:#475569;font-size:15px;">
-        ${isZhInit
-          ? "本实验需在电脑或横屏平板的浏览器中一次完成（约 25 分钟），请确保处于安静环境并关闭无关弹窗。"
-          : "Please complete this study in a single ~25-minute session on a desktop/laptop or landscape tablet in a quiet environment."}
-      </p>
-      ${narrowBanner}
-      <div class="form-grid">
-        ${langSelectorHtml}
-        ${pidFieldHtml}
-      </div>
-      <div style="margin-top:16px;">
-        <button type="button" class="btn-primary" id="btn-launch">${isZhInit ? "进入实验说明" : "Continue to Instructions"}</button>
-      </div>
-    </div></div>`;
+      const langSwitcher = url.langParam
+        ? `<span class="badge">${isZh ? "约 20–25 分钟" : "~20–25 min"}</span>`
+        : `<div class="lang-toggle-group" role="group" aria-label="Language">
+             <button type="button" class="lang-pill ${isZh ? "active" : ""}" data-lang="zh">中文</button>
+             <button type="button" class="lang-pill ${!isZh ? "active" : ""}" data-lang="en">English</button>
+           </div>`;
 
-    document.getElementById("btn-launch").addEventListener("click", async () => {
-      const btn = document.getElementById("btn-launch");
-      btn.disabled = true;
-      const langVal = document.getElementById("cfg-lang").value;
-      const pidVal = (document.getElementById("cfg-pid").value || autoPid).trim();
-      const { listId, listSource } = await resolveLatinList(url.listParam, null);
-      appEl.innerHTML = "";
-      launchExperiment({
-        lang: langVal,
-        pid: pidVal,
-        listId: listId,
-        listSource: listSource,
-        demoMode: false,
+      appEl.innerHTML = `<div class="jspsych-content"><div class="exp-card">
+        <div class="exp-header">
+          <span>${isZh ? "日常语言与认知互动研究" : "Everyday Language &amp; Cognition Study"}</span>
+          ${langSwitcher}
+        </div>
+        <h2 class="exp-title">${isZh ? "欢迎参加生活小故事与记忆互动体验" : "Welcome to the Everyday Stories &amp; Memory Experience"}</h2>
+        <p class="welcome-lead">
+          ${isZh
+            ? "这不是考试，不考专业知识，也没有答错扣分的压力——只需在安静环境下，凭日常阅读直觉轻松完成即可。"
+            : "This is not a test and requires no specialist knowledge—simply relax in a quiet spot and respond using your everyday reading intuition."}
+        </p>
+        ${narrowMsg}
+        <div class="welcome-highlights">
+          <div class="welcome-tile">
+            <div class="welcome-tile-head">${isZh ? "约 20–25 分钟" : "~20–25 Minutes"}</div>
+            <div class="welcome-tile-body">${isZh ? "建议在电脑或横屏平板的浏览器中一次顺畅完成。" : "Best completed in one sitting on a desktop, laptop, or landscape tablet."}</div>
+          </div>
+          <div class="welcome-tile">
+            <div class="welcome-tile-head">${isZh ? "两部分趣味任务" : "Two Short Parts"}</div>
+            <div class="welcome-tile-body">${isZh ? "先做 48 个生活小场景筹码分配，再做 3 组简短的图形与词语小测验。" : "48 brief everyday stories with chip allocation, followed by 3 quick visual &amp; word mini-tasks."}</div>
+          </div>
+          <div class="welcome-tile">
+            <div class="welcome-tile-head">${isZh ? "全程匿名自愿" : "Anonymous &amp; Voluntary"}</div>
+            <div class="welcome-tile-body">${isZh ? "不收集姓名或联系方式，数据仅用于学术分析，随时可以退出。" : "No personal contact info is collected; data is used solely for academic research."}</div>
+          </div>
+        </div>
+        <div class="welcome-footer">
+          <span class="session-meta">${isZh ? `系统已自动生成匿名编号：${autoPid}` : `Auto-assigned anonymous ID: ${autoPid}`}</span>
+          <button type="button" class="btn-primary" id="btn-launch">${isZh ? "查看玩法说明 →" : "See How It Works →"}</button>
+        </div>
+      </div></div>`;
+
+      appEl.querySelectorAll(".lang-pill").forEach((el) => {
+        el.addEventListener("click", () => {
+          currentLang = el.dataset.lang;
+          renderWelcome();
+        });
       });
-    });
+
+      document.getElementById("btn-launch").addEventListener("click", async () => {
+        const btn = document.getElementById("btn-launch");
+        btn.disabled = true;
+        btn.textContent = isZh ? "正在准备……" : "Preparing...";
+        const { listId, listSource } = await resolveLatinList(url.listParam, null);
+        appEl.innerHTML = "";
+        launchExperiment({
+          lang: currentLang,
+          pid: autoPid,
+          listId: listId,
+          listSource: listSource,
+          demoMode: false,
+        });
+      });
+    }
+
+    renderWelcome();
   });
 })();

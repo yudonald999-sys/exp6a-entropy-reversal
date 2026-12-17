@@ -663,3 +663,74 @@ body {
   padding: 13px 24px !important;
   font-size: 16px !important;
 }
+
+/* v3.2 Warm, Low-Anxiety Participant Welcome Screen */
+.welcome-lead {
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 18px 0;
+}
+.welcome-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0 22px 0;
+}
+.welcome-tile {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+}
+.welcome-tile-head {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.welcome-tile-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.welcome-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f7;
+}
+.session-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.lang-toggle-group {
+  display: inline-flex;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-pill {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.lang-pill.active {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+@media (max-width: 720px) {
+  .welcome-highlights { grid-template-columns: 1fr; }
+}
