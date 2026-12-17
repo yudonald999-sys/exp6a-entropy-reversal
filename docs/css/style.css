@@ -641,3 +641,25 @@ body {
   .exp-card { padding: 20px 18px; }
   .chip-mini-bar { display: none; }
 }
+
+/* v3.1 jsPsych 8 Button Group Spacing & Alignment Fix */
+#jspsych-html-button-response-btngroup {
+  margin-top: 22px !important;
+  gap: 12px !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+#jspsych-html-button-response-btngroup.jspsych-btn-group-grid {
+  width: fit-content !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  gap: 12px !important;
+}
+.jspsych-html-button-response-button {
+  margin: 0 !important;
+}
+.lex-choice-btn {
+  min-width: 196px;
+  padding: 13px 24px !important;
+  font-size: 16px !important;
+}

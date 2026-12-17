@@ -301,7 +301,7 @@
             <p style="font-size:13px;color:#64748b;margin-bottom:4px;">Please stay focused and avoid switching tabs. Participation is voluntary and anonymous. Click below to consent and try 2 quick practice items.</p>
           </div>`,
       choices: [isZh ? "我明白了，先做 2 道练习题" : "Got It — Start 2 Practice Items"],
-      button_html: () => `<button class="btn-primary">%choice%</button>`,
+      button_html: (choice) => `<button type="button" class="btn-primary">${choice}</button>`,
     });
 
     // 2. Practice Trials (2 items)
@@ -359,7 +359,7 @@
           </div>`;
         },
         choices: [isZh ? "继续" : "Continue"],
-        button_html: () => `<button class="btn-primary">%choice%</button>`,
+        button_html: (choice) => `<button type="button" class="btn-primary">${choice}</button>`,
       });
     });
 
@@ -386,7 +386,7 @@
           </div>`;
         },
         choices: [isZh ? `开始第 ${bIdx + 1} 区块` : `Start Block ${bIdx + 1}`],
-        button_html: () => `<button class="btn-primary">%choice%</button>`,
+        button_html: (choice) => `<button type="button" class="btn-primary">${choice}</button>`,
       });
 
       blk.items.forEach((item) => {
@@ -441,7 +441,7 @@
                   : "You will alternate between judging vertical symmetry of black/white grids and remembering red square positions. At the end of each set, recall the red squares in exact order."}</p>
       </div>`,
       choices: [isZh ? "开始空间工作记忆测验" : "Start Symmetry Span"],
-      button_html: () => `<button class="btn-primary">%choice%</button>`,
+      button_html: (choice) => `<button type="button" class="btn-primary">${choice}</button>`,
     });
     symSets.forEach((s, idx) => {
       timeline.push({
@@ -463,7 +463,7 @@
                   : `${gfItems.length} items. Inspect the 3×3 pattern rules and click the best-fitting option for the missing '?' cell.`}</p>
       </div>`,
       choices: [isZh ? "开始图形推理测验" : "Start Matrix Reasoning"],
-      button_html: () => `<button class="btn-primary">%choice%</button>`,
+      button_html: (choice) => `<button type="button" class="btn-primary">${choice}</button>`,
     });
     gfItems.forEach((gf, idx) => {
       timeline.push({
@@ -480,6 +480,9 @@
           <div style="text-align:center;font-size:14px;color:#475569;margin-bottom:6px;">${isZh ? "请选择最符合规律的图形：" : "Select the option that completes the pattern:"}</div>
         </div>`,
         choices: gf.options,
+        button_layout: "grid",
+        grid_rows: 2,
+        grid_columns: 3,
         button_html: (choice) => `<button type="button" class="gf-opt-btn">${choice}</button>`,
         data: { task_part: "gf_matrix", gf_id: gf.id, gf_rule: gf.rule, gf_answer: gf.answer },
         on_finish: (d) => { d.gf_correct = d.response === d.gf_answer ? 1 : 0; },
@@ -497,7 +500,7 @@
                   : `${lexItems.length} items. Decide whether each string is an <strong>existing English word</strong> or a plausible non-word.`}</p>
       </div>`,
       choices: [isZh ? "开始词汇测验" : "Start Lexical Decision"],
-      button_html: () => `<button class="btn-primary">%choice%</button>`,
+      button_html: (choice) => `<button type="button" class="btn-primary">${choice}</button>`,
     });
     lexItems.forEach((lx, idx) => {
       timeline.push({
@@ -510,7 +513,7 @@
           <div class="lex-word-stage">${lx.item}</div>
         </div>`,
         choices: isZh ? ["是真实词汇", "不是真实词汇（假词）"] : ["Real Word", "Non-Word"],
-        button_html: (choice) => `<button class="btn-primary" style="margin:0 8px;">${choice}</button>`,
+        button_html: (choice, idx) => `<button type="button" class="${idx === 0 ? "btn-primary" : "btn-secondary"} lex-choice-btn">${choice}</button>`,
         data: { task_part: "gc_lextale", lex_item: lx.item, is_word: lx.is_word },
         on_finish: (d) => {
           const saidWord = d.response === 0;

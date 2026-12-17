@@ -1,5 +1,5 @@
 # Self-Hosted jsPsych 8 Vendor Manifest (SHA-256)
 
-jspsych.css  bytes=475222  sha256=80708cec0e2573cb00ca5db6760812183e75fb04f4718ce507e9295a58d2b13a  url=https://cdn.jsdelivr.net/npm/jspsych@8.0.2/css/jspsych.css
-jspsych.js  bytes=70311  sha256=f4d3c03ab7154197852a32969705260a17f85fabd9c6871df5ba233d8fb0b18e  url=https://cdn.jsdelivr.net/npm/jspsych@8.0.2/dist/index.browser.min.js
-plugin-html-button-response.js  bytes=4733  sha256=43b9dbb9e7101d25e5eb7f071687e59089a3cf41a4fe8fd212671766e89b57fc  url=https://cdn.jsdelivr.net/npm/@jspsych/plugin-html-button-response@2.0.0/dist/index.browser.min.js
+jspsych.css  bytes=475222  sha256=80708cec0e2573cb00ca5db6760812183e75fb04f4718ce507e9295a58d2b13a  url=https://unpkg.com/jspsych@8.0.2/css/jspsych.css
+jspsych.js  bytes=70311  sha256=f4d3c03ab7154197852a32969705260a17f85fabd9c6871df5ba233d8fb0b18e  url=https://unpkg.com/jspsych@8.0.2/dist/index.browser.min.js
+plugin-html-button-response.js  bytes=4733  sha256=43b9dbb9e7101d25e5eb7f071687e59089a3cf41a4fe8fd212671766e89b57fc  url=https://unpkg.com/@jspsych/plugin-html-button-response@2.0.0/dist/index.browser.min.js
