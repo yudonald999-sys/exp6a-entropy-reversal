@@ -365,7 +365,7 @@
         : `<div class="exp-card">
             <div class="exp-header">
               <span>Instructions &amp; Consent</span>
-              <span class="badge badge-neutral">~20–25 min · Anonymous</span>
+              <span class="badge badge-neutral">~40–45 min · Anonymous</span>
             </div>
             <h2 class="exp-title">Everyday Scenarios &amp; Memory Study</h2>
             <p style="color:#334155;">Welcome! This study has two parts: <strong>(1) 48 short everyday stories</strong> paired with a quick blue-dot memory grid; <strong>(2) three brief visual and word mini-tasks</strong>.</p>
@@ -928,7 +928,7 @@
         : "";
 
       const langSwitcher = url.langParam
-        ? `<span class="badge">${isZh ? "约 20–25 分钟" : "~20–25 min"}</span>`
+        ? `<span class="badge">${isZh ? "约 20–25 分钟" : "~40–45 min"}</span>`
         : `<div class="lang-toggle-group" role="group" aria-label="Language">
              <button type="button" class="lang-pill ${isZh ? "active" : ""}" data-lang="zh">中文</button>
              <button type="button" class="lang-pill ${!isZh ? "active" : ""}" data-lang="en">English</button>
@@ -948,7 +948,7 @@
         ${narrowMsg}
         <div class="welcome-highlights">
           <div class="welcome-tile">
-            <div class="welcome-tile-head">${isZh ? "约 20–25 分钟" : "~20–25 Minutes"}</div>
+            <div class="welcome-tile-head">${isZh ? "约 20–25 分钟" : "~40–45 Minutes"}</div>
             <div class="welcome-tile-body">${isZh ? "建议在电脑或横屏平板的浏览器中一次顺畅完成。" : "Best completed in one sitting on a desktop, laptop, or landscape tablet."}</div>
           </div>
           <div class="welcome-tile">
