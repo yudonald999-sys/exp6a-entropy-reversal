@@ -45,6 +45,68 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Cryptographic random digits for auto-assigned participant_id (P + 6 digits),
+  // with Math.random() fallback. Uses rejection sampling to avoid modulo bias.
+  function randomDigits(nDigits) {
+    const out = [];
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const limit = Math.floor(0x100000000 / 10) * 10;
+      const buf = new Uint32Array(nDigits + 8);
+      while (out.length < nDigits) {
+        window.crypto.getRandomValues(buf);
+        for (let i = 0; i < buf.length && out.length < nDigits; i++) {
+          if (buf[i] < limit) out.push(String(buf[i] % 10));
+        }
+      }
+      return out.join("");
+    }
+    while (out.length < nDigits) out.push(String(Math.floor(Math.random() * 10)));
+    return out.join("");
+  }
+
+  function generateAutoPid() {
+    return "P" + randomDigits(6);
+  }
+
+  // 32-char alphabet excludes visually ambiguous 0/O/1/I; 4 chars = 32^4 codes.
+  const ZH_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function generateUniqueZhCode(participantId) {
+    const safePid = sanitizeId(participantId) || generateAutoPid();
+    let suffix = "";
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const buf = new Uint8Array(4);
+      window.crypto.getRandomValues(buf);
+      for (let i = 0; i < 4; i++) suffix += ZH_CODE_ALPHABET[buf[i] & 31];
+    } else {
+      for (let i = 0; i < 4; i++) {
+        suffix += ZH_CODE_ALPHABET[Math.floor(Math.random() * ZH_CODE_ALPHABET.length)];
+      }
+    }
+    return `ZH-${safePid}-${suffix}`;
+  }
+
+  function formatLocalTimestamp(d) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function buildZhVoucherHtml(completionCode, isDemoMode, timestampStr) {
+    const demoBar = isDemoMode
+      ? `<div class="voucher-demo-warn">⚠ 当前为演示模式，未上传数据，不发放领奖编号（DEMO-仅演示不可领奖）</div>`
+      : "";
+    return `<div id="zh-voucher-card" class="zh-voucher-card">
+      ${demoBar}
+      <div class="voucher-title">实验已完成 · 唯一领奖编号</div>
+      <div class="voucher-code" id="voucher-code" data-completion-code="${escapeHtml(completionCode)}">${escapeHtml(completionCode)}</div>
+      <button type="button" id="btn-copy-code" class="btn-secondary" style="margin:10px 0 12px 0;">一键复制编号</button>
+      <div class="voucher-meta">
+        <span>完成时间：<strong id="voucher-timestamp">${escapeHtml(timestampStr)}</strong></span>
+        <span class="voucher-badge">数据已成功上传至服务器</span>
+      </div>
+      <p class="voucher-note">请将本页面完整截图（须清晰包含上方唯一编号与完成时间）发送给研究人员核验发放奖励。每个编号仅对应一份后台记录，不可重复使用。</p>
+    </div>`;
+  }
+
   function safeRedirectUrl(raw) {
     if (!raw) return "";
     const s = String(raw).trim();
@@ -281,6 +343,14 @@
   function launchExperiment(runCfg) {
     const isZh = runCfg.lang === "zh";
     const urlMeta = getUrlParams();
+    const isDemoMode = Boolean(urlMeta.isDemoDefault || runCfg.demoMode);
+    const isZhVoucherScope = isZh && !urlMeta.cc;
+    if (isZhVoucherScope) {
+      // Assigned before any CSV is built or uploaded, so payload and voucher match 100%.
+      urlMeta.completionCode = isDemoMode
+        ? "DEMO-PREVIEW-NO-REWARD"
+        : generateUniqueZhCode(runCfg.pid);
+    }
     const blocks = build4Blocks(runCfg.listId, runCfg.demoMode);
     const totalTrials = blocks.reduce((acc, b) => acc + b.items.length, 0);
 
@@ -714,14 +784,17 @@
         const attachCopyHandler = () => {
           const copyBtn = document.getElementById("btn-copy-code");
           if (!copyBtn) return;
+          const codeEl = document.getElementById("voucher-code") || document.getElementById("completion-code-pill");
+          const copyValue = (codeEl && codeEl.dataset.completionCode) ? codeEl.dataset.completionCode : completionCode;
+          const originalLabel = copyBtn.textContent;
           copyBtn.addEventListener("click", () => {
             const done = () => {
               copyBtn.textContent = isZh ? "已复制" : "Copied";
-              setTimeout(() => { copyBtn.textContent = isZh ? "复制完成码" : "Copy code"; }, 1500);
+              setTimeout(() => { copyBtn.textContent = originalLabel; }, 1500);
             };
             const fallbackCopy = () => {
               const ta = document.createElement("textarea");
-              ta.value = completionCode;
+              ta.value = copyValue;
               ta.style.position = "fixed";
               ta.style.opacity = "0";
               document.body.appendChild(ta);
@@ -731,7 +804,7 @@
               done();
             };
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(completionCode).then(done).catch(fallbackCopy);
+              navigator.clipboard.writeText(copyValue).then(done).catch(fallbackCopy);
             } else {
               fallbackCopy();
             }
@@ -751,10 +824,13 @@
         const runUpload = (uploadFilename) => uploadToDataPipe(uploadFilename, csvStr).then((res) => {
           if (res.ok) {
             statusBox.className = "status-box status-success";
+            const shownCodeBlock = isZhVoucherScope
+              ? buildZhVoucherHtml(completionCode, isDemoMode, formatLocalTimestamp(new Date()))
+              : completionCodeHtml;
             statusBox.innerHTML = isZh
-              ? `<strong>✓ 数据已安全上传至研究服务器</strong>（第 ${res.attempts} 次尝试成功）。${completionCodeHtml}
-                 <div style="font-size:13px;">请复制上述完成码返回招募平台核销，或保留页面并关闭。</div>`
-              : `<strong>✓ Data successfully uploaded to the research server</strong> (attempt ${res.attempts}).${completionCodeHtml}
+              ? `<strong>✓ 数据已安全上传至研究服务器</strong>（第 ${res.attempts} 次尝试成功）。${shownCodeBlock}
+                 <div style="font-size:13px;">${isZhVoucherScope ? "请完整截图上方领奖凭证卡片并发送给研究人员核验。" : "请复制上述完成码返回招募平台核销，或保留页面并关闭。"}</div>`
+              : `<strong>✓ Data successfully uploaded to the research server</strong> (attempt ${res.attempts}).${shownCodeBlock}
                  <div style="font-size:13px;">Copy the code above to verify your participation.</div>`;
             attachCopyHandler();
             if (urlMeta.redirectUrl) {
@@ -796,17 +872,18 @@
             statusBox.className = "status-box status-error";
             statusBox.innerHTML = isZh
               ? `<strong>⚠ 云端上传失败（已自动重试 3 次）</strong>：<code>${escapeHtml(res.error)}</code><br/>
-                 <strong>请勿关闭页面！</strong>请立即点击下方绿色高亮按钮下载 CSV 数据备份并发送至 <strong>yudongxing@sandau.edu.cn</strong>，同时记下完成码 <strong>${escapeHtml(completionCode)}</strong>。`
+                 <strong>请勿关闭页面！</strong>请立即点击下方绿色高亮按钮下载 CSV 数据备份并发送至 <strong>yudongxing@sandau.edu.cn</strong>${isZhVoucherScope ? "" : `，同时记下完成码 <strong>${escapeHtml(completionCode)}</strong>`}。`
               : `<strong>⚠ Cloud upload failed after 3 retries</strong>: <code>${escapeHtml(res.error)}</code><br/>
                  <strong>Do not close this tab!</strong> Click the highlighted button below to download your CSV backup and email it to <strong>yudongxing@sandau.edu.cn</strong> (completion code: <strong>${escapeHtml(completionCode)}</strong>).`;
             btnCsv.className = "btn-highlight";
           }
         });
 
-        if (runCfg.demoMode) {
+        if (isZhVoucherScope ? isDemoMode : runCfg.demoMode) {
           statusBox.className = "status-box status-warn";
           statusBox.innerHTML = isZh
             ? `<strong>调试预览模式（Demo）</strong>：默认未自动上传，以免污染正式 Google Drive 数据目录。<br/>
+               ${isZhVoucherScope ? `<span class="voucher-demo-warn">⚠ 当前为演示模式，未上传数据，不发放领奖编号（DEMO-仅演示不可领奖）</span><br/>` : ""}
                如需端到端验证 DataPipe → Google Drive 链路，请点击下方按钮发送 1 份带 <code>TEST_DEMO_</code> 前缀的测试文件。`
             : `<strong>Demo Preview Mode</strong>: Auto-upload skipped to keep your production Google Drive folder clean.<br/>
                Click the button below to send one <code>TEST_DEMO_</code> test file to verify the live DataPipe → Google Drive pipeline.`;
@@ -846,7 +923,7 @@
     const url = getUrlParams();
     const initLang = url.langParam || CFG.DEFAULT_LANG || "zh";
     const isZhInit = initLang === "zh";
-    const autoPid = url.pidParam || ("P" + Math.floor(100000 + Math.random() * 900000));
+    const autoPid = url.pidParam || generateAutoPid();
     const narrowScreen = window.innerWidth < (CFG.MIN_VIEWPORT_WIDTH || 760);
 
     const narrowBanner = narrowScreen
