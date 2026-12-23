@@ -24,16 +24,89 @@
   );
   const DATA = window.EXP6A_DATA;
 
+  const ALLOWED_REDIRECT_PREFIXES = [
+    "https://connect.cloudresearch.com/",
+    "https://app.prolific.com/",
+  ];
+
+  function sanitizeId(raw) {
+    return String(raw || "")
+      .trim()
+      .replace(/[^a-zA-Z0-9_-]/g, "_")
+      .slice(0, 80);
+  }
+
+  function escapeHtml(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeRedirectUrl(raw) {
+    if (!raw) return "";
+    const s = String(raw).trim();
+    if (!ALLOWED_REDIRECT_PREFIXES.some((prefix) => s.startsWith(prefix))) return "";
+    try {
+      const u = new URL(s);
+      if (u.protocol !== "https:") return "";
+      if (u.username || u.password) return "";
+      if (!ALLOWED_REDIRECT_PREFIXES.includes(u.origin + "/")) return "";
+      return u.toString();
+    } catch (_) {
+      return "";
+    }
+  }
+
   function getUrlParams() {
     const p = new URLSearchParams(window.location.search);
     const mode = (p.get("mode") || "").toLowerCase();
     const langParam = (p.get("lang") || "").toLowerCase();
-    const pidParam =
-      p.get("PROLIFIC_PID") ||
-      p.get("CREDAMO_ID") ||
-      p.get("pid") ||
-      p.get("participant_id") ||
-      "";
+    const participantId = sanitizeId(p.get("participantId"));
+    const assignmentId = sanitizeId(p.get("assignmentId"));
+    const projectId = sanitizeId(p.get("projectId"));
+    const prolificPid = sanitizeId(p.get("PROLIFIC_PID") || p.get("CREDAMO_ID"));
+    const studyId = sanitizeId(p.get("STUDY_ID"));
+    const sessionId = sanitizeId(p.get("SESSION_ID"));
+    const pidParam = sanitizeId(
+      p.get("pid") || p.get("participant_id") || participantId || prolificPid || ""
+    );
+    const cc = (p.get("cc") || "").trim().slice(0, 128);
+    const platformRaw = (p.get("platform") || "").trim().toLowerCase();
+    let platform = platformRaw;
+    if (!platform) {
+      if (participantId) platform = "connect";
+      else if (prolificPid) platform = "prolific";
+    }
+    let platformPid = "";
+    let platformStudyId = "";
+    let platformSessionId = "";
+    if (platform === "prolific") {
+      platformPid = prolificPid;
+      platformStudyId = studyId;
+      platformSessionId = sessionId;
+    } else if (platform === "connect") {
+      platformPid = participantId;
+      platformStudyId = projectId;
+      platformSessionId = assignmentId;
+    } else {
+      platformPid = participantId || prolificPid;
+      platformStudyId = projectId || studyId;
+      platformSessionId = assignmentId || sessionId;
+    }
+    const redirectRaw = (p.get("redirect_url") || "").trim();
+    const redirectAllowed = safeRedirectUrl(redirectRaw);
+    let redirectUrl = redirectAllowed;
+    if (!redirectUrl && platform === "prolific" && cc) {
+      redirectUrl = safeRedirectUrl(
+        "https://app.prolific.com/submissions/complete?cc=" + encodeURIComponent(cc)
+      );
+    }
+    if (!redirectUrl && CFG.REDIRECT_URL) {
+      redirectUrl = safeRedirectUrl(CFG.REDIRECT_URL);
+    }
     const listRaw = p.get("list");
     const listParam =
       listRaw !== null && ["0", "1", "2", "3"].includes(listRaw)
@@ -44,8 +117,23 @@
       isResearcher: mode === "researcher" || mode === "demo",
       isDemoDefault: mode === "demo",
       langParam: langParam === "en" || langParam === "zh" ? langParam : null,
-      pidParam: pidParam.trim(),
+      pidParam: pidParam,
       listParam: listParam,
+      participantId: participantId,
+      assignmentId: assignmentId,
+      projectId: projectId,
+      prolificPid: prolificPid,
+      studyId: studyId,
+      sessionId: sessionId,
+      platform: platform,
+      platformPid: platformPid,
+      platformStudyId: platformStudyId,
+      platformSessionId: platformSessionId,
+      cc: cc,
+      completionCode: cc || CFG.COMPLETION_CODE || "",
+      redirectRaw: redirectRaw,
+      redirectUrl: redirectUrl,
+      redirectBlocked: Boolean(redirectRaw && !redirectAllowed),
     };
   }
 
@@ -192,6 +280,7 @@
 
   function launchExperiment(runCfg) {
     const isZh = runCfg.lang === "zh";
+    const urlMeta = getUrlParams();
     const blocks = build4Blocks(runCfg.listId, runCfg.demoMode);
     const totalTrials = blocks.reduce((acc, b) => acc + b.items.length, 0);
 
@@ -220,6 +309,13 @@
       latin_list: runCfg.listId,
       list_source: runCfg.listSource,
       demo_mode: runCfg.demoMode,
+      recruitment_platform: urlMeta.platform || "",
+      platform_pid: urlMeta.platformPid || "",
+      platform_study_id: urlMeta.platformStudyId || "",
+      platform_session_id: urlMeta.platformSessionId || "",
+      platform_assignment_id: urlMeta.assignmentId || "",
+      platform_project_id: urlMeta.projectId || "",
+      completion_code: urlMeta.completionCode || "",
       viewport_width: window.innerWidth,
       viewport_height: window.innerHeight,
       user_agent: navigator.userAgent,
@@ -560,7 +656,7 @@
           mean_dot_recall: Number(meanDot.toFixed(4)),
           mean_p_excluded_d: Number(meanPd.toFixed(4)),
           window_blur_count: windowBlurCount,
-          completion_code: CFG.COMPLETION_CODE,
+          completion_code: urlMeta.completionCode || CFG.COMPLETION_CODE,
           finished_at_iso: new Date().toISOString(),
         });
 
@@ -605,6 +701,7 @@
         const base = `exp6a_${safePid}_L${runCfg.listId}_${runCfg.lang}_${stamp}`;
         const csvStr = jsPsych.data.get().csv();
         const jsonStr = jsPsych.data.get().json(true);
+        const completionCode = urlMeta.completionCode || CFG.COMPLETION_CODE || "";
 
         const statusBox = document.getElementById("upload-status-box");
         const btnCsv = document.getElementById("btn-dl-csv");
@@ -614,34 +711,94 @@
         btnCsv.addEventListener("click", () => downloadFile(`${base}.csv`, csvStr, "text/csv;charset=utf-8;"));
         btnJson.addEventListener("click", () => downloadFile(`${base}.json`, jsonStr, "application/json;charset=utf-8;"));
 
+        const attachCopyHandler = () => {
+          const copyBtn = document.getElementById("btn-copy-code");
+          if (!copyBtn) return;
+          copyBtn.addEventListener("click", () => {
+            const done = () => {
+              copyBtn.textContent = isZh ? "已复制" : "Copied";
+              setTimeout(() => { copyBtn.textContent = isZh ? "复制完成码" : "Copy code"; }, 1500);
+            };
+            const fallbackCopy = () => {
+              const ta = document.createElement("textarea");
+              ta.value = completionCode;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (_) {}
+              ta.remove();
+              done();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(completionCode).then(done).catch(fallbackCopy);
+            } else {
+              fallbackCopy();
+            }
+          });
+        };
+
+        const completionCodeHtml = completionCode
+          ? (isZh
+              ? `<div style="margin-top:8px;">您的实验完成码为：</div>
+                 <div class="code-pill" id="completion-code-pill" data-completion-code="${escapeHtml(completionCode)}">${escapeHtml(completionCode)}</div>
+                 <button type="button" id="btn-copy-code" class="btn-secondary" style="margin:6px 0 10px 0;">复制完成码</button>`
+              : `<div style="margin-top:8px;">Your completion code is:</div>
+                 <div class="code-pill" id="completion-code-pill" data-completion-code="${escapeHtml(completionCode)}">${escapeHtml(completionCode)}</div>
+                 <button type="button" id="btn-copy-code" class="btn-secondary" style="margin:6px 0 10px 0;">Copy code</button>`)
+          : "";
+
         const runUpload = (uploadFilename) => uploadToDataPipe(uploadFilename, csvStr).then((res) => {
           if (res.ok) {
             statusBox.className = "status-box status-success";
             statusBox.innerHTML = isZh
-              ? `<strong>✓ 数据已安全上传至研究服务器</strong>（第 ${res.attempts} 次尝试成功）。<br/>
-                 您的实验完成码为：<div class="code-pill">${CFG.COMPLETION_CODE}</div>
+              ? `<strong>✓ 数据已安全上传至研究服务器</strong>（第 ${res.attempts} 次尝试成功）。${completionCodeHtml}
                  <div style="font-size:13px;">请复制上述完成码返回招募平台核销，或保留页面并关闭。</div>`
-              : `<strong>✓ Data successfully uploaded to the research server</strong> (attempt ${res.attempts}).<br/>
-                 Your completion code is:<div class="code-pill">${CFG.COMPLETION_CODE}</div>
+              : `<strong>✓ Data successfully uploaded to the research server</strong> (attempt ${res.attempts}).${completionCodeHtml}
                  <div style="font-size:13px;">Copy the code above to verify your participation.</div>`;
-            if (CFG.REDIRECT_URL) {
-              redirSlot.innerHTML = `<a href="${CFG.REDIRECT_URL}" class="btn-highlight" style="text-decoration:none;display:inline-block;">${isZh ? "返回招募平台" : "Return to Platform"}</a>`;
+            attachCopyHandler();
+            if (urlMeta.redirectUrl) {
+              if (runCfg.demoMode) {
+                redirSlot.innerHTML = `<div id="redirect-target" class="status-box status-warn" style="margin-top:10px;flex-basis:100%;">${isZh ? "Demo：仅展示目标回跳 URL（不触发真实外链跳转）" : "Demo only: redirect target shown, no external navigation"}: <code id="redirect-url-text">${escapeHtml(urlMeta.redirectUrl)}</code></div>`;
+              } else {
+                const platformLabel =
+                  urlMeta.platform === "prolific"
+                    ? "Return to Prolific"
+                    : urlMeta.platform === "connect"
+                    ? "Return to CloudResearch Connect"
+                    : (isZh ? "返回招募平台" : "Return to Platform");
+                redirSlot.innerHTML = `<a id="return-to-platform" href="${escapeHtml(urlMeta.redirectUrl)}" class="btn-highlight" style="text-decoration:none;display:inline-block;">${platformLabel}</a><span id="redirect-countdown" style="align-self:center;font-size:13px;color:#334155;"></span>`;
+                let remaining = 5;
+                const cd = document.getElementById("redirect-countdown");
+                const tick = () => {
+                  if (remaining <= 0) {
+                    window.location.assign(urlMeta.redirectUrl);
+                    return;
+                  }
+                  if (cd) cd.textContent = isZh ? `${remaining} 秒后自动返回招募平台…` : `Returning to platform in ${remaining}s…`;
+                  remaining -= 1;
+                  setTimeout(tick, 1000);
+                };
+                tick();
+              }
+            } else if (runCfg.demoMode && urlMeta.redirectBlocked) {
+              redirSlot.innerHTML = `<div id="redirect-blocked" class="status-box status-warn" style="margin-top:10px;flex-basis:100%;">${isZh ? "回跳 URL 被白名单拒绝：" : "Redirect URL rejected by allowlist:"} <code>${escapeHtml(urlMeta.redirectRaw)}</code></div>`;
             }
           } else if (res.mode === "offline_unconfigured") {
             statusBox.className = "status-box status-warn";
             statusBox.innerHTML = isZh
               ? `<strong>本地/离线采集模式</strong>（尚未配置 OSF DataPipe Experiment ID）。<br/>
-                 请务必点击下方高亮按钮下载您的 CSV 数据文件并交给主试！`
+                 请务必点击下方高亮按钮下载您的 CSV 数据文件并发送至 yudongxing@sandau.edu.cn！`
               : `<strong>Local / Offline Mode</strong> (OSF DataPipe Experiment ID is not configured).<br/>
-                 Please click the highlighted button below to save your CSV data file!`;
+                 Please click the highlighted button below to save your CSV data file and email it to yudongxing@sandau.edu.cn.`;
             btnCsv.className = "btn-highlight";
           } else {
             statusBox.className = "status-box status-error";
             statusBox.innerHTML = isZh
-              ? `<strong>⚠ 云端上传失败（已自动重试 3 次）</strong>：<code>${res.error}</code><br/>
-                 <strong>请勿关闭页面！</strong>请立即点击下方绿色高亮按钮下载 CSV 数据备份并发送给主试，同时记下完成码 <strong>${CFG.COMPLETION_CODE}</strong>。`
-              : `<strong>⚠ Cloud upload failed after 3 retries</strong>: <code>${res.error}</code><br/>
-                 <strong>Do not close this tab!</strong> Click the highlighted button below to download your CSV backup and send it to the researcher (completion code: <strong>${CFG.COMPLETION_CODE}</strong>).`;
+              ? `<strong>⚠ 云端上传失败（已自动重试 3 次）</strong>：<code>${escapeHtml(res.error)}</code><br/>
+                 <strong>请勿关闭页面！</strong>请立即点击下方绿色高亮按钮下载 CSV 数据备份并发送至 <strong>yudongxing@sandau.edu.cn</strong>，同时记下完成码 <strong>${escapeHtml(completionCode)}</strong>。`
+              : `<strong>⚠ Cloud upload failed after 3 retries</strong>: <code>${escapeHtml(res.error)}</code><br/>
+                 <strong>Do not close this tab!</strong> Click the highlighted button below to download your CSV backup and email it to <strong>yudongxing@sandau.edu.cn</strong> (completion code: <strong>${escapeHtml(completionCode)}</strong>).`;
             btnCsv.className = "btn-highlight";
           }
         });
