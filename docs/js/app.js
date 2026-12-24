@@ -274,10 +274,10 @@
         if (resp.ok) {
           const body = await resp.json();
           const rawCond =
-            body.message !== undefined
-              ? body.message
-              : body.condition !== undefined
+            body.condition !== undefined
               ? body.condition
+              : body.message !== undefined
+              ? body.message
               : null;
           const parsed = parseInt(String(rawCond), 10);
           if (!Number.isNaN(parsed) && parsed >= 0 && parsed <= 3) {
